@@ -1,6 +1,9 @@
 import type { Lang } from '@/lib/preferences';
 
-/** Messages of FastAPI and our API in Bangla. A message that is not here is shown in English. */
+/**
+ * Messages of FastAPI and our API in Bangla, and under them names from the database.
+ * What is not here is shown as it is, for example a menu that an admin has renamed.
+ */
 const messages: Record<string, string> = {
     'Something went wrong. Please try again.': 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করো।',
     'Could not connect. Check your internet and try again.': 'সংযোগ করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করো।',
@@ -14,6 +17,41 @@ const messages: Record<string, string> = {
     'Confirm your email before you sign in.': 'সাইন ইন করার আগে ইমেইল নিশ্চিত করো।',
     'This account is inactive.': 'এই অ্যাকাউন্টটি বন্ধ আছে।',
     'Use your @seu.edu.bd email': 'তোমার @seu.edu.bd ইমেইল দাও',
+    'The current password is wrong.': 'এখনকার পাসওয়ার্ডটি ভুল।',
+    'Enter a valid phone number': 'সঠিক ফোন নম্বর লেখো',
+    'This department does not exist.': 'এই বিভাগটি আর নেই।',
+    'Use a JPG, PNG or WebP file.': 'JPG, PNG বা WebP ছবি দাও।',
+    "You don't have access to this page.": 'এই পেজ দেখার অনুমতি তোমার নেই।',
+    'Only admins can use this.': 'এটা শুধু অ্যাডমিন ব্যবহার করতে পারে।',
+
+    Dashboard: 'ড্যাশবোর্ড',
+    'Career Confusion': 'ক্যারিয়ার ভাবনা',
+    Academic: 'একাডেমিক',
+    'AI Mentor': 'AI মেন্টর',
+    'Internship & Jobs': 'ইন্টার্নশিপ ও জব',
+    Resources: 'রিসোর্স',
+    Users: 'ইউজার',
+    'Menu permission': 'মেনুর অনুমতি',
+    'Manage jobs': 'জব সাজাও',
+    'Manage resources': 'রিসোর্স সাজাও',
+    Settings: 'সেটিংস',
+
+    'Computer Science and Engineering': 'কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং',
+    'Electrical and Electronic Engineering': 'ইলেকট্রিক্যাল অ্যান্ড ইলেকট্রনিক ইঞ্জিনিয়ারিং',
+    'Business Administration': 'ব্যবসায় প্রশাসন',
+    English: 'ইংরেজি',
+    Pharmacy: 'ফার্মেসি',
+    'Textile Engineering': 'টেক্সটাইল ইঞ্জিনিয়ারিং',
+
+    'Data structures': 'ডেটা স্ট্রাকচার',
+    Communication: 'যোগাযোগ',
+    'Building apps': 'অ্যাপ বানানো',
+    'Working with data': 'ডেটা নিয়ে কাজ',
+    'Artificial intelligence': 'কৃত্রিম বুদ্ধিমত্তা',
+    Design: 'ডিজাইন',
+    Security: 'সাইবার নিরাপত্তা',
+    Teaching: 'শিক্ষকতা',
+    Business: 'ব্যবসা',
 };
 
 /** Messages with something inside that changes */
@@ -21,6 +59,8 @@ const patterns: [RegExp, string][] = [
     [/^Too many wrong passwords\. Try again in (\d+) minutes\.$/, 'অনেকবার ভুল পাসওয়ার্ড দেওয়া হয়েছে। $1 মিনিট পর আবার চেষ্টা করো।'],
     [/^value is not a valid email address.*$/, 'ইমেইল ঠিকানাটি ঠিক নেই'],
     [/^String should have at least (\d+) characters?$/, 'অন্তত $1টি অক্ষর লাগবে'],
+    [/^The file is too big\. The limit is (\d+) MB\.$/, 'ফাইলটি অনেক বড়। সর্বোচ্চ $1 MB দেওয়া যাবে।'],
+    [/^List should have at most (\d+) items? after validation, not \d+$/, 'সর্বোচ্চ $1টি দেওয়া যাবে'],
     [/^String should have at most (\d+) characters?$/, 'সর্বোচ্চ $1টি অক্ষর দেওয়া যাবে'],
 ];
 

@@ -5,6 +5,7 @@ import { cookies } from 'next/headers';
 
 export const ACCESS_COOKIE = 'openstoken-access';
 export const REFRESH_COOKIE = 'openstoken-refresh';
+const REMEMBER_COOKIE = 'openstoken-remember';
 
 // The same as refresh_token_days in FastAPI
 const REFRESH_SECONDS = 60 * 60 * 24 * 7;
@@ -18,17 +19,24 @@ export const cookieOptions = {
 
 export type Tokens = { access_token: string; refresh_token: string };
 
-/** Without "remember me" both cookies are gone when the browser is closed */
-export async function startSession(tokens: Tokens, remember: boolean) {
+/**
+ * Without "remember me" the cookies are gone when the browser is closed.
+ * New tokens after a password change keep the choice of the sign in.
+ */
+export async function startSession(tokens: Tokens, remember?: boolean) {
     const jar = await cookies();
+    remember ??= jar.has(REMEMBER_COOKIE);
     jar.set(ACCESS_COOKIE, tokens.access_token, cookieOptions);
     jar.set(REFRESH_COOKIE, tokens.refresh_token, { ...cookieOptions, maxAge: remember ? REFRESH_SECONDS : undefined });
+    if (remember) jar.set(REMEMBER_COOKIE, '1', { ...cookieOptions, maxAge: REFRESH_SECONDS });
+    else jar.delete(REMEMBER_COOKIE);
 }
 
 export async function endSession() {
     const jar = await cookies();
     jar.delete(ACCESS_COOKIE);
     jar.delete(REFRESH_COOKIE);
+    jar.delete(REMEMBER_COOKIE);
 }
 
 export async function readRefreshToken() {

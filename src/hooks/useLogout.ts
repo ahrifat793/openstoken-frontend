@@ -2,20 +2,17 @@
 
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui';
-import { useServerText, useText } from '@/i18n/LanguageProvider';
-import { toApiError } from '@/lib/api';
-import { logout } from '../mutations';
+import { useServerText } from '@/i18n/LanguageProvider';
+import { api, toApiError } from '@/lib/api';
 
-export function LogoutButton() {
-    const text = useText().auth;
+export function useLogout() {
     const serverText = useServerText();
     const [busy, setBusy] = useState(false);
 
-    async function signOut() {
+    async function logout() {
         setBusy(true);
         try {
-            await logout();
+            await api.post('/api/auth/logout');
         } catch (failure) {
             const error = toApiError(failure);
             // With any answer of the server the cookies are gone. Without one the user is still signed in.
@@ -28,9 +25,5 @@ export function LogoutButton() {
         window.location.assign('/login');
     }
 
-    return (
-        <Button variant="secondary" loading={busy} loadingLabel={text.signingOut} onClick={signOut}>
-            {text.signOut}
-        </Button>
-    );
+    return { logout, busy };
 }

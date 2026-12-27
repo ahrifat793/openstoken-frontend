@@ -40,7 +40,7 @@ export function StatCard({ label, value, hint, progress }: { label: string; valu
 /* ---------- Small parts ---------- */
 export function Avatar({ name, src, className = 'size-9 text-[12px]' }: { name: string; src?: string; className?: string }) {
     return src ? (
-        <img src={src} alt={name} className={cn('shrink-0 rounded-full object-cover', className)} />
+        <img src={src} alt={name} className={cn('shrink-0 rounded-full bg-os-border-strong object-cover', className)} />
     ) : (
         <span
             aria-hidden

@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { AuthShell, AuthSwitch } from '@/components/layout/AuthShell';
 import { Button, CheckboxField, inlineLinkClass, PasswordField, TextField } from '@/components/ui';
@@ -12,7 +11,6 @@ import { isEmailNotConfirmed, login, resendCode, verifyEmail } from '../mutation
 import { OtpStep } from './OtpStep';
 
 export function LoginForm() {
-    const router = useRouter();
     const { auth, validation } = useText();
     const text = auth.login;
     const serverText = useServerText();
@@ -26,7 +24,8 @@ export function LoginForm() {
 
     async function signIn() {
         await login(address, password, remember);
-        router.replace('/app/dashboard');
+        // A full load, because the theme and language of the account may be other ones
+        window.location.replace('/app');
     }
 
     async function submit(event: FormEvent) {

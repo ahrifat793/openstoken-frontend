@@ -195,6 +195,8 @@ export function TagField({
     id,
     label,
     options,
+    suggestions,
+    labelOf = (item) => item,
     value,
     onChange,
     error,
@@ -202,6 +204,10 @@ export function TagField({
     id: string;
     label: string;
     options: readonly string[];
+    /** More names, shown while typing */
+    suggestions?: readonly string[];
+    /** The text to show for an item, for example in Bangla */
+    labelOf?: (item: string) => string;
     value: string[];
     onChange: (value: string[]) => void;
     error?: string;
@@ -213,7 +219,8 @@ export function TagField({
     function add() {
         const name = text.trim();
         if (!name) return;
-        const known = all.find((item) => item.toLowerCase() === name.toLowerCase()) ?? name;
+        const isSame = (item: string) => [item, labelOf(item)].some((other) => other.toLowerCase() === name.toLowerCase());
+        const known = [...all, ...(suggestions ?? [])].find(isSame) ?? name;
         if (!value.includes(known)) onChange([...value, known]);
         setText('');
     }
@@ -229,7 +236,7 @@ export function TagField({
                         onClick={() => onChange(value.includes(item) ? value.filter((other) => other !== item) : [...value, item])}
                         className="min-h-9 border border-os-border-strong px-3 text-os-muted transition hover:border-os-border-stronger hover:text-os-text aria-pressed:border-os-brand aria-pressed:bg-os-brand-soft-bg aria-pressed:text-os-text pointer-coarse:min-h-11"
                     >
-                        {item}
+                        {labelOf(item)}
                     </button>
                 ))}
             </div>
@@ -237,6 +244,8 @@ export function TagField({
                 <input
                     id={id}
                     value={text}
+                    maxLength={100}
+                    list={suggestions && `${id}-list`}
                     placeholder={labels.addAnother}
                     onChange={(event) => setText(event.target.value)}
                     onKeyDown={(event) => {
@@ -246,6 +255,13 @@ export function TagField({
                     }}
                     className={fieldClass}
                 />
+                {suggestions ? (
+                    <datalist id={`${id}-list`}>
+                        {suggestions.map((item) => (
+                            <option key={item} value={item} />
+                        ))}
+                    </datalist>
+                ) : null}
                 <Button variant="secondary" disabled={!text.trim()} onClick={add}>
                     {labels.add}
                 </Button>

@@ -1,0 +1,24 @@
+/** Data of FastAPI that more than one feature needs */
+
+export type Department = { id: number; name: string; short_name: string };
+export type Skill = { id: number; name: string };
+export type Menu = { id: number; name: string; slug: string; path: string; icon: string };
+
+export type ProfileCourse = { course_code: string; course_name: string; semester_no: number; is_completed: boolean };
+
+export type Profile = {
+    id: number;
+    full_name: string;
+    email: string;
+    phone: string | null;
+    photo_url: string | null;
+    department: Department | null;
+    role: 'student' | 'admin';
+    joined_at: string;
+    rating_points: number;
+    /** Percent */
+    progress: number;
+    courses: ProfileCourse[];
+};
+
+export type Settings = { dark_mode: boolean; language: 'en' | 'bn'; email_notification: boolean };

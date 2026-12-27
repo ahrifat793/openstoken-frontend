@@ -29,7 +29,7 @@ export async function proxy(request: NextRequest) {
 
     // The page that is made now must already get the new token
     request.cookies.set(ACCESS_COOKIE, result.token);
-    const response = isSignInPage ? goTo(request, '/app/dashboard') : NextResponse.next({ request: { headers: request.headers } });
+    const response = isSignInPage ? goTo(request, '/app') : NextResponse.next({ request: { headers: request.headers } });
     response.cookies.set(ACCESS_COOKIE, result.token, cookieOptions);
     return response;
 }

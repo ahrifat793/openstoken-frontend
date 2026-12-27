@@ -24,12 +24,14 @@ export function toApiError(failure: unknown) {
 }
 
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+    const isForm = body instanceof FormData;
     let response: Response;
     try {
         response = await fetch(path, {
             method,
-            headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-            body: body === undefined ? undefined : JSON.stringify(body),
+            // For a file the browser sets the type itself
+            headers: body === undefined || isForm ? undefined : { 'Content-Type': 'application/json' },
+            body: body === undefined || isForm ? body : JSON.stringify(body),
         });
     } catch {
         throw new ApiError(0, 'Could not connect. Check your internet and try again.');
@@ -43,4 +45,6 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 
 export const api = {
     post: <T>(path: string, body?: unknown) => call<T>('POST', path, body),
+    put: <T>(path: string, body: unknown) => call<T>('PUT', path, body),
+    patch: <T>(path: string, body: unknown) => call<T>('PATCH', path, body),
 };
