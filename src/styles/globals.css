@@ -410,7 +410,7 @@ label:lang(bn),
     word-spacing: -0.25em;
 }
 
-label:lang(bn) :is(input, textarea, select, .font-sans) {
+:is(button, label):lang(bn) :is(input, textarea, select, .font-sans) {
     word-spacing: normal;
 }
 

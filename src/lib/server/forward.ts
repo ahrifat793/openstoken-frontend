@@ -12,6 +12,15 @@ export function forward(request: Request, path: string) {
     });
 }
 
+export type WithId = { params: Promise<{ id: string }> };
+
+/** For an address with an id. Only a number goes on, so no other address of FastAPI can be opened with it. */
+export async function forwardWithId(request: Request, params: WithId['params'], path: (id: string) => string) {
+    const { id } = await params;
+    if (!/^\d+$/.test(id)) return Response.json({ message: 'Not found.', errors: [] }, { status: 404 });
+    return forward(request, path(id));
+}
+
 /** Only the body, its type and the token go to FastAPI, no other header of the browser */
 export async function send(request: Request, path: string) {
     checkOrigin(request);

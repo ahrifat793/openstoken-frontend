@@ -24,6 +24,7 @@ import { Avatar, iconButtonClass, Menu, Skeleton } from '@/components/ui';
 import { useLogout } from '@/hooks/useLogout';
 import { usePresence } from '@/hooks/useMotion';
 import { useServerText, useText } from '@/i18n/LanguageProvider';
+import { groupOf, MENU_GROUPS } from '@/lib/menus';
 import type { Menu as MenuInfo, Profile } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Brand } from './Brand';
@@ -44,8 +45,6 @@ const ICONS: Record<string, LucideIcon> = {
     Settings,
 };
 
-const ADMIN_MENUS = ['users', 'menus', 'manage-jobs', 'manage-resources'];
-
 type Shell = {
     user: Pick<Profile, 'full_name' | 'email' | 'photo_url'>;
     collapsed: boolean;
@@ -63,11 +62,10 @@ export function AppShell({ user, menus, children }: { user: Shell['user']; menus
     const [mobileOpen, setMobileOpen] = useState(false);
     const overlay = usePresence(mobileOpen, 300);
 
-    const groups = [
-        { title: '', items: menus.filter((menu) => menu.slug !== 'settings' && !ADMIN_MENUS.includes(menu.slug)) },
-        { title: text.admin, items: menus.filter((menu) => ADMIN_MENUS.includes(menu.slug)) },
-        { title: text.account, items: menus.filter((menu) => menu.slug === 'settings') },
-    ].filter((group) => group.items.length);
+    const titles = { student: '', admin: text.admin, account: text.account };
+    const groups = MENU_GROUPS.map((group) => ({ title: titles[group], items: menus.filter((menu) => groupOf(menu.slug) === group) })).filter(
+        (group) => group.items.length,
+    );
 
     useEffect(() => setMobileOpen(false), [pathname]);
     useEffect(() => {

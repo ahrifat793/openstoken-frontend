@@ -1,6 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import type { Department, Menu, Profile, Skill } from '@/lib/types';
+import type { Department, Menu, Page, Profile, Skill, User, UserFilter } from '@/lib/types';
 import { backendGet } from './backend';
 
 /** GETs that more than one feature needs. With cache() a page and its layout ask only once. */
@@ -10,6 +10,19 @@ export const getProfile = cache(() => backendGet<Profile>('/me'));
 /** The menus of this user, in the order of the sidebar. Closed ones are not in it. */
 export const getMenus = cache(() => backendGet<Menu[]>('/me/menus'));
 
+/** The first line of a page. Without the menu it shows <NoAccess /> and asks for no data. */
+export async function canOpen(slug: string) {
+    return (await getMenus()).some((menu) => menu.slug === slug);
+}
+
 export const getDepartments = () => backendGet<Department[]>('/departments');
 
 export const getSkills = () => backendGet<Skill[]>('/skills');
+
+/** Only for admins. The user page and the menu permission page need it. */
+export function getUsers({ search, role, status, page = 1 }: UserFilter) {
+    const query = new URLSearchParams({ search, page: String(page) });
+    if (role) query.set('role', role);
+    if (status) query.set('status', status);
+    return backendGet<Page<User>>(`/users?${query}`);
+}

@@ -4,6 +4,8 @@ export type Department = { id: number; name: string; short_name: string };
 export type Skill = { id: number; name: string };
 export type Menu = { id: number; name: string; slug: string; path: string; icon: string };
 
+export type Role = 'student' | 'admin';
+
 export type ProfileCourse = { course_code: string; course_name: string; semester_no: number; is_completed: boolean };
 
 export type Profile = {
@@ -13,12 +15,20 @@ export type Profile = {
     phone: string | null;
     photo_url: string | null;
     department: Department | null;
-    role: 'student' | 'admin';
+    role: Role;
     joined_at: string;
     rating_points: number;
     /** Percent */
     progress: number;
     courses: ProfileCourse[];
 };
+
+/** What an admin sees of a user */
+export type User = Omit<Profile, 'rating_points' | 'progress' | 'courses'> & { status: 'active' | 'inactive'; is_email_verified: boolean };
+
+export type UserFilter = { search: string; role?: Role; status?: User['status']; page?: number };
+
+/** One page of a longer list */
+export type Page<T> = { items: T[]; total: number; page: number; size: number };
 
 export type Settings = { dark_mode: boolean; language: 'en' | 'bn'; email_notification: boolean };
