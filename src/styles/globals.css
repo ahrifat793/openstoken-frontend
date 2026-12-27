@@ -1,1 +1,430 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source('../');
+
+/* Dark theme: <html data-theme="dark"> */
+@custom-variant dark (&:is([data-theme=dark] *));
+/* Very low screens (a phone held sideways) */
+@custom-variant short (@media (max-height: 500px));
+
+@theme {
+    /* ---------- Typefaces: the files come from styles/fonts.ts ---------- */
+    --font-sans: var(--font-dm-sans), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-manrope), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-dm-mono), var(--font-bangla-label), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* ---------- Corners: sharp everywhere ---------- */
+    --radius-lg: 0px;
+    --radius-md: 0px;
+    --radius-sm: 0px;
+
+    /* ---------- Colours (bg-os-*, text-os-*, border-os-*) ---------- */
+    --color-os-bg: var(--os-bg);
+    --color-os-sidebar: var(--os-sidebar);
+    --color-os-sidebar-border: var(--os-sidebar-border);
+    --color-os-card: var(--os-card);
+    --color-os-elevated: var(--os-elevated);
+    --color-os-input: var(--os-input);
+    --color-os-border: var(--os-border);
+    --color-os-border-soft: var(--os-border-soft);
+    --color-os-border-mid: var(--os-border-mid);
+    --color-os-border-strong: var(--os-border-strong);
+    --color-os-border-stronger: var(--os-border-stronger);
+    --color-os-text: var(--os-text);
+    --color-os-text-soft: var(--os-text-soft);
+    --color-os-muted: var(--os-muted);
+    --color-os-muted-2: var(--os-muted-2);
+    --color-os-muted-3: var(--os-muted-3);
+    --color-os-muted-4: var(--os-muted-4);
+    --color-os-nav: var(--os-nav);
+    --color-os-nav-icon: var(--os-nav-icon);
+    --color-os-brand: var(--os-brand);
+    --color-os-brand-hover: var(--os-brand-hover);
+    --color-os-brand-soft: var(--os-brand-soft);
+    --color-os-brand-tint-text: var(--os-brand-tint-text);
+    --color-os-eyebrow: var(--os-eyebrow);
+    --color-os-success: var(--os-success);
+    --color-os-danger: var(--os-danger);
+    --color-os-danger-hover: var(--os-danger-hover);
+    --color-os-danger-soft: var(--os-danger-soft);
+    --color-os-overlay: var(--os-overlay);
+    --color-os-success-bg: var(--os-success-bg);
+    --color-os-success-border: var(--os-success-border);
+    --color-os-danger-bg: var(--os-danger-bg);
+    --color-os-danger-border: var(--os-danger-border);
+    --color-os-brand-bg: var(--os-brand-bg);
+    --color-os-brand-border: var(--os-brand-border);
+    --color-os-brand-soft-bg: var(--os-brand-soft-bg);
+    --color-os-paper-ink: var(--os-paper-ink);
+    --color-os-on-media: var(--os-on-media);
+    --color-os-on-media-soft: var(--os-on-media-soft);
+    --color-os-on-media-muted: var(--os-on-media-muted);
+    --color-os-ink-surface: var(--os-ink-surface);
+
+    /* ---------- Animation ---------- */
+    /* The moving line under a loading button */
+    --animate-progress: progress 1.1s ease-in-out infinite;
+    /* The 2px bar at the top while a page loads */
+    --animate-route-progress: route-progress 1.6s ease-in-out infinite;
+    /* In and out. The time out is the same as EXIT_MS in hooks/useMotion.ts */
+    --animate-fade-in: fade-in 160ms ease-out backwards;
+    --animate-fade-out: fade-out 180ms ease-in forwards;
+    --animate-rise-in: rise-in 220ms ease-out backwards;
+    --animate-rise-out: rise-out 180ms ease-in forwards;
+    --animate-menu-in: menu-in 140ms ease-out backwards;
+    --animate-menu-out: menu-out 180ms ease-in forwards;
+    /* Changing a page, tab or step */
+    --animate-page-in: rise-in 260ms ease-out backwards;
+    --animate-page-out: page-out 140ms ease-in forwards;
+    /* When it is scrolled into view */
+    --animate-reveal: reveal 700ms ease-out backwards;
+    /* Charts and progress bars */
+    --animate-grow-x: grow-x 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    --animate-grow-y: grow-y 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    /* The three squares while AI is thinking */
+    --animate-thinking: thinking 1.1s ease-in-out infinite;
+    /* A small shake on a wrong input */
+    --animate-shake: shake 320ms ease-in-out;
+
+    @keyframes progress {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(300%); }
+    }
+    @keyframes route-progress {
+        0% { transform: translateX(-100%) scaleX(0.4); }
+        50% { transform: translateX(40%) scaleX(0.8); }
+        100% { transform: translateX(250%) scaleX(0.4); }
+    }
+    @keyframes fade-in {
+        from { opacity: 0; }
+    }
+    @keyframes fade-out {
+        to { opacity: 0; }
+    }
+    @keyframes rise-in {
+        from { opacity: 0; transform: translateY(8px); }
+    }
+    @keyframes rise-out {
+        to { opacity: 0; transform: translateY(8px); }
+    }
+    @keyframes menu-in {
+        from { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes menu-out {
+        to { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes page-out {
+        to { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes reveal {
+        from { opacity: 0; transform: translateY(16px); }
+    }
+    @keyframes grow-x {
+        from { transform: scaleX(0); }
+    }
+    @keyframes grow-y {
+        from { transform: scaleY(0); }
+    }
+    @keyframes thinking {
+        0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+        30% { opacity: 1; transform: translateY(-3px); }
+    }
+    @keyframes shake {
+        25% { transform: translateX(-4px); }
+        50% { transform: translateX(4px); }
+        75% { transform: translateX(-2px); }
+    }
+}
+/* ---------- Fluid text sizes. Bangla needs more room above and below a line ---------- */
+@utility text-display {
+    font-size: clamp(2.25rem, min(3.6vw + 1.1rem, 6svh + 1rem), 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    &:lang(bn) {
+        letter-spacing: normal;
+        line-height: 1.25;
+    }
+}
+
+@utility text-h2 {
+    font-size: clamp(1.75rem, 2.6vw + 1rem, 3.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    &:lang(bn) {
+        letter-spacing: normal;
+        line-height: 1.25;
+    }
+}
+
+@utility text-h3 {
+    font-size: clamp(1.375rem, 1.2vw + 1rem, 2.125rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    &:lang(bn) {
+        letter-spacing: normal;
+        line-height: 1.35;
+        word-spacing: normal;
+    }
+}
+
+@utility text-lede {
+    font-size: clamp(1rem, 0.25vw + 0.95rem, 1.15rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--os-border, currentColor);
+    }
+
+    html,
+    body {
+        height: 100%;
+    }
+
+    body {
+        @apply bg-os-bg font-sans text-os-text antialiased;
+        margin: 0;
+        transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+        letter-spacing: -0.03em;
+    }
+
+    button {
+        font-family: inherit;
+    }
+
+    button:not(:disabled),
+    select:not(:disabled),
+    summary,
+    [role='button']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238f8980' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.875rem center;
+        background-size: 1rem 1rem;
+        padding-right: 2.5rem !important;
+    }
+
+    html[data-theme='light'] select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23655f58' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    input,
+    textarea,
+    select {
+        accent-color: var(--os-brand);
+    }
+
+    input:-webkit-autofill,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-text-fill-color: var(--os-text);
+        caret-color: var(--os-text);
+        box-shadow: 0 0 0 1000px var(--os-input) inset;
+        transition: background-color 9999s ease-out 0s;
+    }
+}
+
+/* ---------- Dark theme (default) ---------- */
+:root,
+html[data-theme='dark'] {
+    color-scheme: dark;
+    --os-bg: #121110;
+    --os-sidebar: #161514;
+    --os-sidebar-border: #2a2724;
+    --os-card: #1b1a18;
+    --os-elevated: #211f1c;
+    --os-input: #1b1a18;
+    --os-border: #2a2724;
+    --os-border-soft: #242220;
+    --os-border-mid: #33302c;
+    --os-border-strong: #3d3934;
+    --os-border-stronger: #4a453f;
+    --os-text: #e8e3db;
+    --os-text-soft: #c6c0b6;
+    --os-muted: #8f8980;
+    --os-muted-2: #7a746c;
+    --os-muted-3: #655f58;
+    --os-muted-4: #524d47;
+    --os-nav: #c6c0b6;
+    --os-nav-icon: #8f8980;
+    --os-brand: #ff5c35;
+    --os-brand-hover: #e64a26;
+    --os-brand-soft: #ff8f70;
+    --os-brand-tint-text: #ffc4b0;
+    --os-eyebrow: #8f8980;
+    --os-success: #d8ee9f;
+    --os-danger: #c85c59;
+    --os-danger-hover: #b04e4b;
+    --os-danger-soft: #e08a88;
+    --os-overlay: rgba(18, 17, 16, 0.72);
+    --os-menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --os-success-bg: rgba(216, 238, 159, 0.12);
+    --os-success-border: rgba(216, 238, 159, 0.35);
+    --os-danger-bg: rgba(194, 85, 82, 0.12);
+    --os-danger-border: rgba(194, 85, 82, 0.35);
+    --os-brand-bg: rgba(255, 92, 53, 0.08);
+    --os-brand-border: rgba(255, 92, 53, 0.4);
+    --os-brand-soft-bg: rgba(255, 92, 53, 0.14);
+    --os-paper-ink: #121110;
+    --os-on-media: #e8e3db;
+    --os-on-media-soft: #f3efe8;
+    --os-on-media-muted: #c6c0b6;
+    --os-ink-surface: #121110;
+}
+
+/* ---------- Light theme ---------- */
+html[data-theme='light'] {
+    color-scheme: light;
+    --os-bg: #e8e3db;
+    --os-sidebar: #e3ddd4;
+    --os-sidebar-border: #d4cec4;
+    --os-card: #f3efe8;
+    --os-elevated: #f7f4ef;
+    --os-input: #f7f4ef;
+    --os-border: #d4cec4;
+    --os-border-soft: #ddd7ce;
+    --os-border-mid: #c9c2b6;
+    --os-border-strong: #b5aea2;
+    --os-border-stronger: #8f8980;
+    --os-text: #121110;
+    --os-text-soft: #3a3632;
+    --os-muted: #5c574f;
+    --os-muted-2: #655f58;
+    --os-muted-3: #6b655d;
+    --os-muted-4: #756f67;
+    --os-nav: #3a3632;
+    --os-nav-icon: #655f58;
+    --os-brand: #ff5c35;
+    --os-brand-hover: #e64a26;
+    --os-brand-soft: #c24112;
+    --os-brand-tint-text: #9a3412;
+    --os-eyebrow: #655f58;
+    --os-success: #4a6420;
+    --os-danger: #a83b38;
+    --os-danger-hover: #94332f;
+    --os-danger-soft: #a83b38;
+    --os-overlay: rgba(18, 17, 16, 0.45);
+    --os-menu-shadow: 0 12px 32px rgba(18, 17, 16, 0.12);
+    --os-success-bg: rgba(216, 238, 159, 0.45);
+    --os-success-border: rgba(74, 100, 32, 0.35);
+    --os-danger-bg: rgba(180, 63, 60, 0.08);
+    --os-danger-border: rgba(180, 63, 60, 0.28);
+    --os-brand-bg: rgba(255, 92, 53, 0.1);
+    --os-brand-border: rgba(255, 92, 53, 0.35);
+    --os-brand-soft-bg: rgba(255, 92, 53, 0.14);
+    --os-paper-ink: #121110;
+    --os-on-media: #e8e3db;
+    --os-on-media-soft: #f3efe8;
+    --os-on-media-muted: #c6c0b6;
+    --os-ink-surface: #121110;
+}
+
+/* ---------- Controls ----------
+   Outside the layers, so that no utility can win over them.
+   All buttons and labels: DM Mono, 12px, uppercase, 0.06em letter-spacing */
+button:not([role='switch']),
+a.bg-os-brand,
+input:not([type='checkbox']):not([type='radio']):not([type='range']),
+textarea,
+select {
+    border-radius: 0;
+}
+
+button:not([role='switch']),
+a.bg-os-brand {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+label input,
+label textarea,
+label select {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Text on the brand orange is always dark */
+.bg-os-brand {
+    color: #121110;
+}
+
+.bg-os-danger {
+    color: var(--os-bg);
+}
+
+/* Space between the letters breaks the line that joins Bangla letters.
+   English words inside Bangla text keep theirs with lang="en" */
+:lang(bn):not(#_) {
+    letter-spacing: normal;
+}
+
+/* The space of DM Mono is too wide between Bangla words */
+button:lang(bn),
+label:lang(bn),
+.font-mono:lang(bn) {
+    word-spacing: -0.25em;
+}
+
+label:lang(bn) :is(input, textarea, select, .font-sans) {
+    word-spacing: normal;
+}
+
+:focus-visible {
+    outline: 2px solid var(--os-brand);
+    outline-offset: 2px;
+}
+
+/* Links inside the home page scroll smoothly */
+html:has(#home) {
+    scroll-behavior: smooth;
+}
+
+/* No animation when the person asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

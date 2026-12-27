@@ -1,0 +1,145 @@
+/** Every text of the app in English. bn.ts must have the same keys, or the build fails. */
+export const en = {
+    meta: {
+        title: 'AI career and study guide for SEU students',
+        description: 'OPEN STOKEN AI helps Southeast University students choose a career, improve weak subjects and get ready for their first job.',
+    },
+    /** The common components */
+    ui: {
+        loading: 'Loading',
+        thinking: 'Thinking',
+        saving: 'Saving…',
+        working: 'Working…',
+        close: 'Close',
+        cancel: 'Cancel',
+        confirm: 'Confirm',
+        discard: 'Discard',
+        saveChanges: 'Save changes',
+        unsavedChanges: 'You have unsaved changes',
+        add: 'Add',
+        addAnother: 'Add another',
+        show: 'Show',
+        hide: 'Hide',
+        showPassword: 'Show password',
+        hidePassword: 'Hide password',
+        verificationCode: 'Verification code',
+        digit: (position: number) => `Digit ${position}`,
+        previous: 'Prev',
+        next: 'Next',
+        pageRange: (from: number, to: number, total: number, noun: string) => `${from}–${to} of ${total} ${noun}`,
+        notifications: 'Notifications',
+        lightMode: 'Switch to light mode',
+        darkMode: 'Switch to dark mode',
+    },
+    notFound: {
+        title: 'Page not found',
+        text: 'The link may be old, or the address has a mistake.',
+        home: 'Go to the home page',
+    },
+    error: {
+        title: 'Something went wrong',
+        text: 'The problem is on our side. Please try again in a moment.',
+        retry: 'Try again',
+    },
+    home: {
+        nav: {
+            label: 'Main',
+            help: 'What it does',
+            start: 'How it works',
+            questions: 'Questions',
+        },
+        signIn: 'Sign in',
+        createAccount: 'Create account',
+        createYourAccount: 'Create your account',
+        hero: {
+            title: 'Know what to study, and',
+            titleAccent: 'where it can take you.',
+            text: 'OPEN STOKEN AI is a study and career guide for Southeast University students. It helps you choose a career, improve weak subjects and get ready for your first job.',
+            seeHow: 'See how it helps',
+            exampleLabel: 'Example of a question and an answer',
+            exampleQuestion: 'Which career is best for me?',
+            exampleAnswer: 'You like maths and you already build small apps. Software engineering looks like a strong match. Want a plan?',
+        },
+        worries: {
+            title: 'Which one sounds like you?',
+            example: 'Example',
+            career: {
+                worry: "I don't know which career suits me.",
+                answer: 'Tell us your interests, favourite subjects and skills. AI compares them with real careers and shows the ones that fit you best.',
+                softwareEngineer: 'Software engineer',
+                mlEngineer: 'AI / ML engineer',
+                dataScientist: 'Data scientist',
+            },
+            cgpa: {
+                worry: 'My CGPA is going down.',
+                answer: 'Add your results and attendance. You see which subjects are at risk, why, and a plan to bring them back up.',
+                course: 'Discrete Mathematics',
+                reason: 'Marks are low',
+                atRisk: 'At risk',
+                tip1: 'Redo the logic and sets chapters this week',
+                tip2: 'Solve 10 past questions every day',
+                tip3: 'Ask your teacher about proofs',
+            },
+            resume: {
+                worry: 'I apply for jobs but nobody replies.',
+                answer: 'Build your resume here and AI scores it. You learn what is missing before a company sees it.',
+                score: 'Job score for software engineer',
+                tip1: 'Add the result of your last project',
+                tip2: 'Put SQL and Git in your skills',
+                tip3: 'Shorten the summary to two lines',
+            },
+            interview: {
+                worry: 'I get nervous in interviews.',
+                answer: 'Practise with AI first. It asks, you answer, and it tells you what to improve. Nobody is watching.',
+                question: 'Tell me about a problem you solved in a project.',
+                reply: 'Our app was slow, so I found the query that took the most time and fixed it.',
+                tip1: 'Good: you named the real cause',
+                tip2: 'Next time, say how much faster it became',
+            },
+        },
+        steps: {
+            title: 'Start in three steps',
+            join: {
+                number: '1',
+                title: 'Join with your SEU email',
+                text: 'Use your @seu.edu.bd address. We send a 4-digit code to confirm it is you.',
+            },
+            profile: {
+                number: '2',
+                title: 'Tell us about yourself',
+                text: 'Your semester, skills, interests and goal. It takes a few minutes.',
+            },
+            plan: {
+                number: '3',
+                title: 'Follow your plan',
+                text: 'Get career matches, study advice and tasks. Your progress updates as you finish them.',
+            },
+        },
+        questions: {
+            title: 'Before you join',
+            who: {
+                question: 'Who can use it?',
+                answer: 'Students of Southeast University. You need an @seu.edu.bd email to create an account.',
+            },
+            trust: {
+                question: 'Can I trust what the AI says?',
+                answer: 'Use it as advice, not as the final word. AI can be wrong, so talk to a teacher or advisor before a big decision.',
+            },
+            results: {
+                question: 'Where do my results come from?',
+                answer: 'From you. You add your own courses, marks and attendance, and you can correct them later.',
+            },
+            apply: {
+                question: 'Does it apply for jobs for me?',
+                answer: 'No. It helps you prepare and shows openings. Apply takes you to the company page.',
+            },
+        },
+        closing: {
+            title: 'Your next step takes a few minutes.',
+            haveAccount: 'Already have one?',
+        },
+        footer: 'Study and career guide for Southeast University students',
+    },
+};
+
+export type Dictionary = typeof en;

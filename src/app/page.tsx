@@ -1,11 +1,16 @@
-import Image from 'next/image';
+import { Features } from '@/features/home/components/Features';
+import { Hero } from '@/features/home/components/Hero';
+import { HomeFooter, HomeHeader } from '@/features/home/components/HomeFrame';
 
-// The real home page comes in sprint 2
 export default function HomePage() {
     return (
-        <main className="grid min-h-svh place-content-center justify-items-center gap-4 p-6 text-center">
-            <Image src="/logo.png" alt="" width={96} height={96} priority />
-            <h1 className="text-3xl font-semibold">OPEN STOKEN AI</h1>
-        </main>
+        <div id="home" className="min-h-screen bg-os-bg text-os-text">
+            <HomeHeader />
+            <main className="animate-page-in">
+                <Hero />
+                <Features />
+            </main>
+            <HomeFooter />
+        </div>
     );
 }
