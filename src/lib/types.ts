@@ -28,6 +28,18 @@ export type User = Omit<Profile, 'rating_points' | 'progress' | 'courses'> & { s
 
 export type UserFilter = { search: string; role?: Role; status?: User['status']; page?: number };
 
+/** A link to learn from */
+export type Resource = {
+    id: number;
+    title: string;
+    description: string | null;
+    url: string;
+    source_name: string | null;
+    category: { id: number; name: string };
+    is_featured: boolean;
+    is_free: boolean;
+};
+
 /** One page of a longer list */
 export type Page<T> = { items: T[]; total: number; page: number; size: number };
 

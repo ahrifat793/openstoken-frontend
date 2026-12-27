@@ -1,17 +1,9 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
+import { useAddress } from './useAddress';
 
-/** Keeps the open tab in the link (?tab=...), so a reload or a shared link opens the same one */
+/** The open tab, in the address as ?tab=... */
 export function useTabParam(first: string) {
-    const params = useSearchParams();
-
-    function setTab(tab: string) {
-        const next = new URLSearchParams(params);
-        next.set('tab', tab);
-        // This way Next.js does not ask the server for the same page again
-        window.history.replaceState(null, '', `?${next}`);
-    }
-
-    return [params.get('tab') ?? first, setTab] as const;
+    const { params, setAddress } = useAddress();
+    return [params.get('tab') ?? first, (tab: string) => setAddress({ tab })] as const;
 }

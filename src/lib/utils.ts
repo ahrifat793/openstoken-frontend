@@ -18,3 +18,17 @@ export function initials(name: string) {
         .map((part) => part[0]?.toUpperCase() ?? '')
         .join('');
 }
+
+/** Whether one of the texts has the search in it. An empty search is in every text. */
+export function includesText(search: string, ...texts: (string | null)[]) {
+    const term = search.toLowerCase();
+    return texts.some((text) => text?.toLowerCase().includes(term));
+}
+
+const PER_PAGE = 20;
+
+/** One page of a list that is already here. "wanted" comes from the address: a wrong page becomes the first or last one. */
+export function pageOf<T>(rows: T[], wanted: string | null) {
+    const page = Math.min(Math.max(1, Math.floor(Number(wanted)) || 1), Math.max(1, Math.ceil(rows.length / PER_PAGE)));
+    return { page, perPage: PER_PAGE, rows: rows.slice((page - 1) * PER_PAGE, page * PER_PAGE) };
+}

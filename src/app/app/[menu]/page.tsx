@@ -11,7 +11,7 @@ import { getMenus } from '@/lib/server/queries';
  * Pages of the coming sprints. Each one gets its own folder and leaves this list,
  * and this file goes away with the last one.
  */
-const COMING = ['dashboard', 'career', 'academic', 'mentor', 'jobs', 'resources', 'manage-jobs', 'manage-resources'];
+const COMING = ['dashboard', 'career', 'academic', 'mentor'];
 
 type Props = { params: Promise<{ menu: string }> };
 

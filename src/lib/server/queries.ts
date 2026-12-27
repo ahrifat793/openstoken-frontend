@@ -1,6 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
-import type { Department, Menu, Page, Profile, Skill, User, UserFilter } from '@/lib/types';
+import type { Department, Menu, Page, Profile, Resource, Skill, User, UserFilter } from '@/lib/types';
 import { backendGet } from './backend';
 
 /** GETs that more than one feature needs. With cache() a page and its layout ask only once. */
@@ -18,6 +18,9 @@ export async function canOpen(slug: string) {
 export const getDepartments = () => backendGet<Department[]>('/departments');
 
 export const getSkills = () => backendGet<Skill[]>('/skills');
+
+/** Featured ones first, then the newest. The jobs page also shows some of them. */
+export const getResources = () => backendGet<Resource[]>('/resources');
 
 /** Only for admins. The user page and the menu permission page need it. */
 export function getUsers({ search, role, status, page = 1 }: UserFilter) {

@@ -15,6 +15,13 @@ export function checkEmail(email: string): Problem {
     return /^[^\s@]+@[^\s@]+$/.test(value) && value.endsWith(EMAIL_DOMAIN) ? undefined : 'emailDomain';
 }
 
+/** The same rule as FastAPI: only full http and https links */
+export function checkLink(link: string): Problem {
+    const value = link.trim();
+    if (!value) return 'linkRequired';
+    return /^https?:\/\/\S+$/i.test(value) && URL.canParse(value) ? undefined : 'linkWrong';
+}
+
 export function checkNewPassword(password: string): Problem {
     if (password.length < 8) return 'passwordShort';
     return password.length > 128 ? 'passwordLong' : undefined;

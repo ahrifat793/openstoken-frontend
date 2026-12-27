@@ -43,7 +43,7 @@ export function UserTable({
 }) {
     const router = useRouter();
     const lang = useLang();
-    const { users: text, settings } = useText();
+    const { users: text, table, settings } = useText();
     const serverText = useServerText();
     const { setQuery, loading } = useQuery();
     const { save } = useSave();
@@ -52,7 +52,7 @@ export function UserTable({
     const [searchBox, setSearchBox] = useState({ key: 0, value: filter.search });
     const removal = useDeleteRow<User>(
         (user) => deleteUser(user.id),
-        (user) => text.deleted(user.full_name),
+        (user) => table.deleted(user.full_name),
     );
 
     function clearFilters() {
@@ -62,7 +62,7 @@ export function UserTable({
 
     function onSaved(user: User, isNew: boolean) {
         setDialog(null);
-        toast.success(isNew ? text.added(user.full_name) : text.saved);
+        toast.success(isNew ? table.added(user.full_name) : table.saved);
         // The newest user is at the top of the list without filters
         if (isNew) clearFilters();
         router.refresh();
@@ -106,19 +106,19 @@ export function UserTable({
         { id: 'joined', header: text.joined, width: 'minmax(0,1.2fr)', cell: (user) => formatDate(lang, user.joined_at), hideOnMobile: true },
         {
             id: 'actions',
-            header: text.actions,
+            header: table.actions,
             hideHeader: true,
             width: '2.75rem',
             cell: (user) => (
                 <Menu
-                    label={text.actionsFor(user.full_name)}
+                    label={table.actionsFor(user.full_name)}
                     trigger={<MoreVertical aria-hidden className="size-4" />}
                     onOpenChange={(open) => setOpenMenu(open ? user.id : null)}
                     items={[
-                        { label: text.edit, onSelect: () => setDialog({ user }) },
+                        { label: table.edit, onSelect: () => setDialog({ user }) },
                         ...(canSetMenus ? [{ label: text.menus, onSelect: () => router.push(`/app/menus?tab=users&user=${user.id}`) }] : []),
                         { label: user.status === 'active' ? text.makeInactive : text.makeActive, onSelect: () => toggle(user) },
-                        { label: text.delete, danger: true, onSelect: () => removal.ask(user) },
+                        { label: table.delete, danger: true, onSelect: () => removal.ask(user) },
                     ]}
                 />
             ),
@@ -141,7 +141,7 @@ export function UserTable({
                     value={filter.status ?? 'all'}
                     onChange={(status) => setQuery({ status: status === 'all' ? undefined : status, page: undefined })}
                     options={[
-                        { value: 'all', label: text.all },
+                        { value: 'all', label: table.all },
                         { value: 'active', label: text.statuses.active },
                         { value: 'inactive', label: text.statuses.inactive },
                     ]}
@@ -188,7 +188,7 @@ export function UserTable({
                 ) : (
                     <EmptyState title={text.none} description={text.noneHint}>
                         <Button variant="secondary" onClick={clearFilters}>
-                            {text.clear}
+                            {table.clear}
                         </Button>
                     </EmptyState>
                 )}
@@ -206,9 +206,9 @@ export function UserTable({
                 onClose={removal.cancel}
                 title={text.deleteTitle}
                 description={removal.target ? text.deleteHint(removal.target.full_name) : ''}
-                confirmLabel={text.delete}
-                cancelLabel={text.keep}
-                busyLabel={text.deleting}
+                confirmLabel={table.delete}
+                cancelLabel={table.keep}
+                busyLabel={table.deleting}
                 danger
                 busy={removal.busy}
                 onConfirm={() => void removal.confirm()}

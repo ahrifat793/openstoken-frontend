@@ -31,7 +31,7 @@ export function UserDialog({
     onClose: () => void;
     onSaved: (user: User, isNew: boolean) => void;
 }) {
-    const { users: text, settings, auth } = useText();
+    const { users: text, table, settings, auth } = useText();
     const serverText = useServerText();
     const [form, setForm] = useState(EMPTY);
     const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
@@ -76,7 +76,7 @@ export function UserDialog({
             description={user ? text.editHint : text.addHint}
             busy={busy}
             error={problem}
-            submitLabel={user ? text.saveChanges : text.add}
+            submitLabel={user ? table.saveChanges : text.add}
             onSubmit={() => void submit()}
         >
             <TextField

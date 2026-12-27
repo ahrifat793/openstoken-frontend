@@ -31,6 +31,12 @@ const messages: Record<string, string> = {
     'Another menu has this name.': 'আরেকটা মেনুর এই নাম আছে।',
     'Send every menu exactly once.': 'মেনুর তালিকা এর মধ্যে বদলে গেছে। পেজটা আবার খোলো।',
     'Only admins can use this.': 'এটা শুধু অ্যাডমিন ব্যবহার করতে পারে।',
+    'This job does not exist.': 'এই জবটা আর নেই।',
+    'The last date to apply has already passed.': 'আবেদনের শেষ দিন পার হয়ে গেছে।',
+    'This resource does not exist.': 'এই রিসোর্সটা আর নেই।',
+    'This category does not exist.': 'এই ক্যাটাগরিটা আর নেই।',
+    "The link can't have spaces": 'লিংকে ফাঁকা জায়গা থাকতে পারবে না',
+    'Enter a full link that starts with https://': 'https:// দিয়ে শুরু পুরো লিংক দাও',
 
     Dashboard: 'ড্যাশবোর্ড',
     'Career Confusion': 'ক্যারিয়ার ভাবনা',
@@ -51,6 +57,12 @@ const messages: Record<string, string> = {
     Pharmacy: 'ফার্মেসি',
     'Textile Engineering': 'টেক্সটাইল ইঞ্জিনিয়ারিং',
 
+    'Programming & Development': 'প্রোগ্রামিং ও ডেভেলপমেন্ট',
+    'AI & Machine Learning': 'AI ও মেশিন লার্নিং',
+    'Data Science & Analysis': 'ডেটা সায়েন্স ও অ্যানালাইসিস',
+    'Web Development': 'ওয়েব ডেভেলপমেন্ট',
+    'Career Growth': 'ক্যারিয়ার গড়া',
+
     'Data structures': 'ডেটা স্ট্রাকচার',
     Communication: 'যোগাযোগ',
     'Building apps': 'অ্যাপ বানানো',
@@ -68,6 +80,7 @@ const patterns: [RegExp, string][] = [
     [/^value is not a valid email address.*$/, 'ইমেইল ঠিকানাটি ঠিক নেই'],
     [/^String should have at least (\d+) characters?$/, 'অন্তত $1টি অক্ষর লাগবে'],
     [/^The file is too big\. The limit is (\d+) MB\.$/, 'ফাইলটি অনেক বড়। সর্বোচ্চ $1 MB দেওয়া যাবে।'],
+    [/^Input should be a valid URL.*$/, 'লিংকটা ঠিক নেই'],
     [/^List should have at most (\d+) items? after validation, not \d+$/, 'সর্বোচ্চ $1টি দেওয়া যাবে'],
     [/^String should have at most (\d+) characters?$/, 'সর্বোচ্চ $1টি অক্ষর দেওয়া যাবে'],
 ];
