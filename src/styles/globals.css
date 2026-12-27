@@ -2,6 +2,8 @@
 
 /* Dark theme: <html data-theme="dark"> */
 @custom-variant dark (&:is([data-theme=dark] *));
+/* When the text is in Bangla */
+@custom-variant lang-bn (&:lang(bn));
 /* Very low screens (a phone held sideways) */
 @custom-variant short (@media (max-height: 500px));
 
@@ -379,6 +381,11 @@ label select {
     font-weight: 400;
     letter-spacing: normal;
     text-transform: none;
+}
+
+/* Edge adds its own eye next to our Show button */
+::-ms-reveal {
+    display: none;
 }
 
 /* Text on the brand orange is always dark */

@@ -1,6 +1,7 @@
 'use client';
 
 import {
+    useEffect,
     useRef,
     useState,
     type InputHTMLAttributes,
@@ -27,7 +28,7 @@ function Field({ id, label, error, hint, labelAction, children }: FieldInfo & { 
                 </label>
                 {labelAction}
             </div>
-            <div key={error} className={error ? 'animate-shake' : undefined}>
+            <div className={error ? 'animate-shake' : undefined}>
                 {children}
             </div>
             {error || hint ? (
@@ -317,6 +318,11 @@ export function OtpInput({
         input?.select();
     }
 
+    // After a wrong code the user can type again at once
+    useEffect(() => {
+        if (error) inputs.current[0]?.focus();
+    }, [error]);
+
     // An empty box is kept as a space, so the others do not move when one is cleared
     function write(next: string[]) {
         onChange(next.map((digit) => digit || ' ').join('').trimEnd());
@@ -349,7 +355,7 @@ export function OtpInput({
             <p id="otp-label" className={cn(fieldLabelClass, 'm-0 mb-2.5')}>
                 {label ?? text.verificationCode}
             </p>
-            <div key={error} role="group" aria-labelledby="otp-label" className={cn('flex max-w-[17rem] gap-2.5', error && 'animate-shake')}>
+            <div role="group" aria-labelledby="otp-label" className={cn('flex max-w-[17rem] gap-2.5', error && 'animate-shake')}>
                 {digits.map((digit, index) => (
                     <input
                         key={index}
@@ -365,6 +371,7 @@ export function OtpInput({
                         aria-invalid={error ? true : undefined}
                         onChange={(event) => type(index, event.target.value)}
                         onKeyDown={(event) => onKeyDown(index, event)}
+                        onFocus={(event) => event.target.select()}
                         onPaste={(event) => {
                             event.preventDefault();
                             fill(event.clipboardData.getData('text').replace(/\D/g, ''));

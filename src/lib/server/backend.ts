@@ -1,4 +1,6 @@
 import 'server-only';
+import { redirect } from 'next/navigation';
+import { authorization } from './session';
 
 /** The only file that talks to FastAPI. The browser must never learn its address. */
 
@@ -40,7 +42,9 @@ export async function callBackend(path: string, init: RequestInit = {}): Promise
 
 /** Get data for a server component: backendGet<Overview>('/academic/overview') */
 export async function backendGet<T>(path: string): Promise<T> {
-    const response = await callBackend(`/api/v1${path}`);
+    const response = await callBackend(`/api/v1${path}`, { headers: await authorization() });
+    // The account was closed or its password changed. proxy.ts removes the old cookies there.
+    if (response.status === 401) redirect('/login');
     if (!response.ok) throw await toBackendError(response);
     return (await readJson(response)) as T;
 }
