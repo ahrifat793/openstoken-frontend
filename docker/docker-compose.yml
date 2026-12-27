@@ -1,0 +1,20 @@
+# Start the backend first, this app joins its network.
+name: openstoken-frontend
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      # The address inside the Docker network, it does not work from a browser
+      BACKEND_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - backend
+
+networks:
+  backend:
+    name: openstoken-backend_default
+    external: true
