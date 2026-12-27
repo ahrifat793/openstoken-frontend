@@ -11,3 +11,8 @@ export const addCourse = (semesterId: number, course: CourseInput) =>
 /** Another semester_id moves the course to that semester */
 export const updateCourse = (id: number, course: CourseInput & { semester_id: number }) =>
     api.patch<Course>(`/api/academic/courses/${id}`, course);
+
+/** Its courses are deleted too */
+export const deleteSemester = (id: number) => api.delete<{ message: string }>(`/api/academic/semesters/${id}`);
+
+export const deleteCourse = (id: number) => api.delete<{ message: string }>(`/api/academic/courses/${id}`);

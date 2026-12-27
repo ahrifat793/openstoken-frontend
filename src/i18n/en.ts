@@ -390,7 +390,11 @@ export const en = {
         addSemester: 'Add semester',
         addCourse: 'Add course',
         addCourseTo: (semester: string) => `Add a course to ${semester}`,
-        editOf: (name: string) => `Edit ${name}`,
+        deleteCourse: 'Delete this course?',
+        deleteCourseHint: (name: string) => `${name} and its result will be deleted. This can't be undone.`,
+        deleteSemester: 'Delete this semester?',
+        deleteSemesterHint: (name: string, courses: number) =>
+            `${name}${courses ? ` and its ${courses} ${courses === 1 ? 'course' : 'courses'}` : ''} will be deleted. This can't be undone.`,
         semester: 'Semester',
         course: 'Course',
         cgpa: 'Current CGPA',

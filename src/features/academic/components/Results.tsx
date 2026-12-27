@@ -1,8 +1,12 @@
 'use client';
 
-import { Button, cardClass, DataTable, Pill, type Column } from '@/components/ui';
+import { MoreVertical } from 'lucide-react';
+import { useState } from 'react';
+import { Button, cardClass, ConfirmDialog, DataTable, Menu, Pill, type Column } from '@/components/ui';
+import { useDeleteRow } from '@/hooks/useDeleteRow';
 import { useServerText, useText } from '@/i18n/LanguageProvider';
 import { cn } from '@/lib/utils';
+import { deleteCourse, deleteSemester } from '../mutations';
 import type { Course, Overview, Semester } from '../types';
 
 /** Every semester with its courses, the newest first */
@@ -20,6 +24,23 @@ export function Results({
 }) {
     const { academic: text, table } = useText();
     const serverText = useServerText();
+    const [openMenu, setOpenMenu] = useState<number | null>(null);
+    const courseRemoval = useDeleteRow<Course>(
+        ({ id }) => deleteCourse(id),
+        ({ course_name }) => table.deleted(course_name),
+    );
+    const semesterRemoval = useDeleteRow<Semester>(
+        ({ id }) => deleteSemester(id),
+        ({ name }) => table.deleted(serverText(name)),
+    );
+    const removals = [
+        { ...courseRemoval, title: text.deleteCourse, hint: courseRemoval.target && text.deleteCourseHint(courseRemoval.target.course_name) },
+        {
+            ...semesterRemoval,
+            title: text.deleteSemester,
+            hint: semesterRemoval.target && text.deleteSemesterHint(serverText(semesterRemoval.target.name), semesterRemoval.target.courses.length),
+        },
+    ];
     const atRisk = overview.at_risk.map((course) => course.id);
 
     const columns: Column<Course>[] = [
@@ -65,48 +86,59 @@ export function Results({
                 ),
         },
         {
-            id: 'edit',
-            header: table.edit,
+            id: 'actions',
+            header: table.actions,
             hideHeader: true,
-            width: '7rem',
-            cell: (course) => (
-                <Button variant="ghost" size="sm" aria-label={text.editOf(course.course_name)} onClick={() => onCourse(course.semester_id, course)}>
-                    {table.edit}
-                </Button>
+            width: '2.75rem',
+            cell: (row) => (
+                <Menu
+                    label={table.actionsFor(row.course_name)}
+                    trigger={<MoreVertical aria-hidden className="size-4" />}
+                    onOpenChange={(open) => setOpenMenu(open ? row.id : null)}
+                    items={[
+                        { label: table.edit, onSelect: () => onCourse(row.semester_id, row) },
+                        { label: table.delete, danger: true, onSelect: () => courseRemoval.ask(row) },
+                    ]}
+                />
             ),
         },
     ];
 
     return (
         <div className="grid gap-8">
-            {semesters.toReversed().map((semester) => {
-                const name = serverText(semester.name);
-                const result = overview.semesters.find((item) => item.semester_no === semester.semester_no);
+            {semesters.toReversed().map((item) => {
+                const name = serverText(item.name);
+                const result = overview.semesters.find((other) => other.semester_no === item.semester_no);
                 return (
-                    <section key={semester.id} aria-label={name} className="min-w-0">
+                    <section key={item.id} aria-label={name} className="min-w-0">
                         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                             <div className="min-w-0 [overflow-wrap:anywhere]">
                                 <h2 className="m-0 font-display text-[20px] font-semibold tracking-[-0.03em] text-os-text">{name}</h2>
                                 <p className="m-0 text-[13px] text-os-muted">
                                     {[
-                                        serverText(`Semester ${semester.semester_no}`) === name ? '' : serverText(`Semester ${semester.semester_no}`),
+                                        serverText(`Semester ${item.semester_no}`) === name ? '' : serverText(`Semester ${item.semester_no}`),
                                         result ? text.gpa(result.gpa.toFixed(2)) : text.noResult,
                                     ]
                                         .filter(Boolean)
                                         .join(' · ')}
                                 </p>
                             </div>
-                            <div className="flex gap-2">
-                                <Button variant="ghost" size="sm" aria-label={text.editOf(name)} onClick={() => onSemester(semester)}>
-                                    {table.edit}
-                                </Button>
-                                <Button variant="secondary" size="sm" aria-label={text.addCourseTo(name)} onClick={() => onCourse(semester.id, null)}>
+                            <div className="flex items-center gap-2">
+                                <Button variant="secondary" size="sm" aria-label={text.addCourseTo(name)} onClick={() => onCourse(item.id, null)}>
                                     {text.addCourse}
                                 </Button>
+                                <Menu
+                                    label={table.actionsFor(name)}
+                                    trigger={<MoreVertical aria-hidden className="size-4" />}
+                                    items={[
+                                        { label: table.edit, onSelect: () => onSemester(item) },
+                                        { label: table.delete, danger: true, onSelect: () => semesterRemoval.ask(item) },
+                                    ]}
+                                />
                             </div>
                         </div>
-                        {semester.courses.length ? (
-                            <DataTable label={name} columns={columns} rows={semester.courses} />
+                        {item.courses.length ? (
+                            <DataTable label={name} columns={columns} rows={item.courses} leaving={courseRemoval.leaving} raised={openMenu} />
                         ) : (
                             <p className={cn(cardClass, 'm-0 px-4 py-8 text-[15px] text-os-muted sm:px-6')}>{text.noCourses}</p>
                         )}
@@ -118,6 +150,21 @@ export function Results({
                     {text.addSemester}
                 </Button>
             ) : null}
+            {removals.map((removal) => (
+                <ConfirmDialog
+                    key={removal.title}
+                    open={removal.target !== null}
+                    onClose={removal.cancel}
+                    title={removal.title}
+                    description={removal.hint}
+                    confirmLabel={table.delete}
+                    cancelLabel={table.keep}
+                    busyLabel={table.deleting}
+                    danger
+                    busy={removal.busy}
+                    onConfirm={() => void removal.confirm()}
+                />
+            ))}
         </div>
     );
 }
