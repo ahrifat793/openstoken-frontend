@@ -33,6 +33,8 @@ export function ChatWindow({
     const { messages, answer, busy, error, ask } = useChat({ id, saved, onCreated });
     const [draft, setDraft] = useState('');
     const followsEnd = useRef(true);
+    /** Where the page was put last. Higher up means that the student has scrolled. */
+    const lastTop = useRef(0);
 
     // The page follows the answer, but not when the student has scrolled up to read
     useEffect(() => {
@@ -43,11 +45,16 @@ export function ChatWindow({
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
     useEffect(() => {
-        if (messages.length && followsEnd.current) window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        const { scrollHeight } = document.documentElement;
+        // With a fast answer the next piece can come before the scroll event
+        if (window.scrollY < lastTop.current - 4 && window.innerHeight + window.scrollY < scrollHeight - 80) followsEnd.current = false;
+        if (messages.length && followsEnd.current) window.scrollTo({ top: scrollHeight, behavior: 'instant' });
+        lastTop.current = window.scrollY;
     }, [messages, answer, busy, error]);
 
     function start(question: string, isAgain = false) {
         followsEnd.current = true;
+        lastTop.current = 0;
         void ask(question, isAgain);
     }
 
