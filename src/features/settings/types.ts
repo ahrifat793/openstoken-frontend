@@ -1,17 +1,7 @@
-import type { SkillLevel } from '@/lib/types';
+import type { StudentProfile } from '@/lib/types';
 
 /** What the form sends */
-export type StudentProfileInput = {
+export type StudentProfileInput = Omit<StudentProfile, 'is_filled' | 'current_year' | 'current_semester'> & {
     current_year: number;
     current_semester: number;
-    skills: { name: string; level: SkillLevel }[];
-    interests: string[];
-    career_goal: string | null;
-};
-
-export type StudentProfile = Omit<StudentProfileInput, 'current_year' | 'current_semester'> & {
-    /** False until the form is saved for the first time */
-    is_filled: boolean;
-    current_year: number | null;
-    current_semester: number | null;
 };

@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { AppShell } from '@/components/layout/AppShell';
 import { FirstProfile } from '@/features/settings/components/FirstProfile';
-import { getStudentProfile } from '@/features/settings/queries';
-import { getMenus, getProfile, getSkills } from '@/lib/server/queries';
+import { getMenus, getProfile, getSkills, getStudentProfile } from '@/lib/server/queries';
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
     const [profile, menus, studentProfile] = await Promise.all([getProfile(), getMenus(), getStudentProfile()]);

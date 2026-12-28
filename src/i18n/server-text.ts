@@ -61,6 +61,9 @@ const messages: Record<string, string> = {
     'The AI service is busy. Please try again in a moment.': 'AI এখন ব্যস্ত। একটু পর আবার চেষ্টা করো।',
     'The AI service is closed right now. Please try again later.': 'AI সার্ভিস এখন বন্ধ আছে। পরে আবার চেষ্টা করো।',
     "We can't help with this request.": 'এই ব্যাপারে আমরা সাহায্য করতে পারব না।',
+    'We lost track of this work. If the result is not here, start it again.': 'এই কাজটার খোঁজ পাওয়া যাচ্ছে না। ফল এখানে না থাকলে আবার শুরু করো।',
+    'This course is not at risk, so it does not need a plan.': 'এই কোর্সটা ঝুঁকিতে নেই, তাই প্ল্যান লাগবে না।',
+    'This analysis does not exist.': 'এই ফলাফলটা আর নেই।',
     'The connection was lost before the answer was finished.': 'উত্তর শেষ হওয়ার আগেই সংযোগ কেটে গেছে।',
     'Which career is best for me?': 'আমার জন্য কোন ক্যারিয়ার সবচেয়ে ভালো?',
     'How can I improve my CGPA?': 'আমার CGPA কীভাবে বাড়াব?',
@@ -104,6 +107,12 @@ const messages: Record<string, string> = {
     Security: 'সাইবার নিরাপত্তা',
     Teaching: 'শিক্ষকতা',
     Business: 'ব্যবসা',
+    Programming: 'প্রোগ্রামিং',
+    Mathematics: 'গণিত',
+    Statistics: 'পরিসংখ্যান',
+    Database: 'ডেটাবেজ',
+    Networking: 'নেটওয়ার্কিং',
+    Management: 'ম্যানেজমেন্ট',
 };
 
 /** Messages with something inside that changes */

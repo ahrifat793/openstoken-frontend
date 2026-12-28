@@ -5,8 +5,7 @@ import { Brand } from '@/components/layout/Brand';
 import { Button } from '@/components/ui';
 import { useLogout } from '@/hooks/useLogout';
 import { useText } from '@/i18n/LanguageProvider';
-import type { Skill } from '@/lib/types';
-import type { StudentProfile } from '../types';
+import type { Skill, StudentProfile } from '@/lib/types';
 import { StudentProfileForm } from './StudentProfileForm';
 
 /** In place of the app until a new student has told about the studies */

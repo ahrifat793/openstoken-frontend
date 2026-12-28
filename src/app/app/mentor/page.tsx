@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { NoAccess } from '@/components/layout/NoAccess';
 import { Mentor } from '@/features/mentor/components/Mentor';
 import { getChats, getMessages, getPopularQuestions } from '@/features/mentor/queries';
-import { BackendError } from '@/lib/server/backend';
 import { rowId, type SearchParams } from '@/lib/server/params';
 import { hasReadAiNotice, readText } from '@/lib/server/preferences';
 import { canOpen, getProfile } from '@/lib/server/queries';
@@ -21,7 +20,7 @@ export default async function MentorPage({ searchParams }: { searchParams: Searc
         getProfile(),
         getPopularQuestions(),
         getChats(),
-        chatId ? readMessages(chatId) : [],
+        chatId ? getMessages(chatId) : [],
     ]);
     return (
         <Mentor
@@ -33,13 +32,4 @@ export default async function MentorPage({ searchParams }: { searchParams: Searc
             messages={messages}
         />
     );
-}
-
-async function readMessages(chatId: number) {
-    try {
-        return await getMessages(chatId);
-    } catch (error) {
-        if (error instanceof BackendError && error.status === 404) notFound();
-        throw error;
-    }
 }

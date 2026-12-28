@@ -42,6 +42,16 @@ export type Resource = {
 
 export type SkillLevel = 'beginner' | 'intermediate' | 'advanced';
 
+export type StudentProfile = {
+    /** False until the form is saved for the first time */
+    is_filled: boolean;
+    current_year: number | null;
+    current_semester: number | null;
+    skills: { name: string; level: SkillLevel }[];
+    interests: string[];
+    career_goal: string | null;
+};
+
 /** One bar of the graph. The CGPA is up to and including this semester. */
 export type SemesterResult = { semester_no: number; name: string; gpa: number; cgpa: number };
 
@@ -78,6 +88,26 @@ export type Task = {
     due_date: string | null;
     /** Null while the task is not done */
     completed_at: string | null;
+};
+
+/** Made by the AI, from a goal of the student or for a course at risk */
+export type Plan = {
+    id: number;
+    title: string;
+    content: string;
+    /** Only for an improvement plan. Null when the course was deleted. */
+    course: { id: number; course_code: string; course_name: string } | null;
+    tasks: Task[];
+    created_at: string;
+};
+
+/** Work of the AI in the background */
+export type AiJob = {
+    id: string;
+    status: 'running' | 'completed' | 'failed';
+    /** When it is completed: the id of the new plan or analysis */
+    result_id: number | null;
+    error: string | null;
 };
 
 /** The three steps to a first job: a resume, its score and a mock interview */

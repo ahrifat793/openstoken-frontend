@@ -1,4 +1,5 @@
 import { api } from '@/lib/api';
+import type { AiJob } from '@/lib/types';
 import type { Course, CourseInput, Semester, SemesterInput } from './types';
 
 export const createSemester = (semester: SemesterInput) => api.post<Semester>('/api/academic/semesters', semester);
@@ -16,3 +17,6 @@ export const updateCourse = (id: number, course: CourseInput & { semester_id: nu
 export const deleteSemester = (id: number) => api.delete<{ message: string }>(`/api/academic/semesters/${id}`);
 
 export const deleteCourse = (id: number) => api.delete<{ message: string }>(`/api/academic/courses/${id}`);
+
+/** Only for a course at risk */
+export const startImprovementPlan = (courseId: number) => api.post<AiJob>('/api/academic/plans', { course_id: courseId });

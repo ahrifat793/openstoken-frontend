@@ -1,5 +1,5 @@
 import 'server-only';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { authorization } from './session';
 
 /** The only file that talks to FastAPI. The browser must never learn its address. */
@@ -47,6 +47,16 @@ export async function backendGet<T>(path: string): Promise<T> {
     if (response.status === 401) redirect('/login');
     if (!response.ok) throw await toBackendError(response);
     return (await readJson(response)) as T;
+}
+
+/** For a page about one row, with its id in the address: without the row it is "Page not found" */
+export async function backendFind<T>(path: string): Promise<T> {
+    try {
+        return await backendGet<T>(path);
+    } catch (error) {
+        if (error instanceof BackendError && error.status === 404) notFound();
+        throw error;
+    }
 }
 
 /** Read the JSON. Photo links are changed to our own address on the way. */

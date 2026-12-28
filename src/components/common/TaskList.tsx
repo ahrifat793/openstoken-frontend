@@ -77,7 +77,7 @@ export function TaskList({ tasks, canOpenJobs }: { tasks: Task[]; canOpenJobs: b
     );
 }
 
-function TaskRow({ task, canOpenJobs, onFinish }: { task: Task; canOpenJobs: boolean; onFinish: () => void }) {
+export function TaskRow({ task, canOpenJobs = false, onFinish }: { task: Task; canOpenJobs?: boolean; onFinish: () => void }) {
     const { tasks: text, ui } = useText();
     const lang = useLang();
     const serverText = useServerText();

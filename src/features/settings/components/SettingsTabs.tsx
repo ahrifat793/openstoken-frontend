@@ -3,8 +3,7 @@
 import { Tabs } from '@/components/ui';
 import { useTabParam } from '@/hooks/useTabParam';
 import { useText } from '@/i18n/LanguageProvider';
-import type { Department, Profile, Settings, Skill } from '@/lib/types';
-import type { StudentProfile } from '../types';
+import type { Department, Profile, Settings, Skill, StudentProfile } from '@/lib/types';
 import { Preferences } from './Preferences';
 import { ProfileForm } from './ProfileForm';
 import { ProfileSummary } from './ProfileSummary';

@@ -1,5 +1,5 @@
 import 'server-only';
-import { backendGet } from '@/lib/server/backend';
+import { backendFind, backendGet } from '@/lib/server/backend';
 import type { Job, JobPreparation, Resume, ResumeSummary } from './types';
 
 /** What can still be applied for, the best matches for this user first */
@@ -13,4 +13,4 @@ export const getJobPreparation = () => backendGet<JobPreparation>('/job-preparat
 /** The last changed one first */
 export const getResumes = () => backendGet<ResumeSummary[]>('/resumes');
 
-export const getResume = (id: number) => backendGet<Resume>(`/resumes/${id}`);
+export const getResume = (id: number) => backendFind<Resume>(`/resumes/${id}`);

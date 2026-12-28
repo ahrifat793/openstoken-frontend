@@ -1,7 +1,7 @@
 'use client';
 
 import { RiskList } from '@/components/common/RiskList';
-import { BarChart, Card, CardHeader, fieldClass, ProgressBar, Swap } from '@/components/ui';
+import { BarChart, Button, Card, CardHeader, fieldClass, ProgressBar, Swap } from '@/components/ui';
 import { useAddress } from '@/hooks/useAddress';
 import { useServerText, useText } from '@/i18n/LanguageProvider';
 import type { AcademicOverview } from '@/lib/types';
@@ -10,7 +10,7 @@ import type { Semester } from '../types';
 
 const emptyClass = 'm-0 px-4 py-8 text-[15px] text-os-muted sm:px-5';
 
-export function Overview({ overview, semesters }: { overview: AcademicOverview; semesters: Semester[] }) {
+export function Overview({ overview, semesters, onPlan }: { overview: AcademicOverview; semesters: Semester[]; onPlan: () => void }) {
     const text = useText().academic;
     const serverText = useServerText();
     const { params, setAddress } = useAddress();
@@ -39,7 +39,13 @@ export function Overview({ overview, semesters }: { overview: AcademicOverview; 
             </Card>
 
             <Card>
-                <CardHeader title={text.riskTitle} sub={overview.at_risk.length ? text.riskHint : text.noRisk} />
+                <CardHeader title={text.riskTitle} sub={overview.at_risk.length ? text.riskHint : text.noRisk}>
+                    {overview.at_risk.length ? (
+                        <Button variant="secondary" size="sm" onClick={onPlan}>
+                            {text.plan.make}
+                        </Button>
+                    ) : null}
+                </CardHeader>
                 <RiskList courses={overview.at_risk} />
             </Card>
 

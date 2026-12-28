@@ -37,6 +37,9 @@ export function Mentor({ chats, chatId, messages, ...props }: ChatWindowProps & 
                     <Button variant="secondary" size="sm" className="xl:hidden" onClick={() => setListOpen(true)}>
                         {text.openChats}
                     </Button>
+                    <Link href="/app/mentor/plans" className={buttonClass('secondary', 'sm')}>
+                        {text.plans.title}
+                    </Link>
                     <Link href="/app/mentor" className={buttonClass('secondary', 'sm')}>
                         {text.newChat}
                     </Link>

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { AppPage } from '@/components/layout/AppShell';
 import { SettingsTabs } from '@/features/settings/components/SettingsTabs';
-import { getSettings, getStudentProfile } from '@/features/settings/queries';
+import { getSettings } from '@/features/settings/queries';
 import { readText } from '@/lib/server/preferences';
-import { getDepartments, getProfile, getSkills } from '@/lib/server/queries';
+import { getDepartments, getProfile, getSkills, getStudentProfile } from '@/lib/server/queries';
 
 export async function generateMetadata(): Promise<Metadata> {
     return { title: (await readText()).settings.title };

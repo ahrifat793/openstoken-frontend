@@ -12,6 +12,11 @@ export class ApiError extends Error {
         this.name = 'ApiError';
     }
 
+    /** The same request would get the same answer: not allowed, not found, not valid, or the limit of today */
+    get canRetry() {
+        return ![403, 404, 422, 429].includes(this.status);
+    }
+
     /** The message for one field of a form */
     of(field: string) {
         return this.errors.find((error) => error.field === field)?.message;
@@ -50,6 +55,7 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 }
 
 export const api = {
+    get: <T>(path: string) => call<T>('GET', path),
     post: <T>(path: string, body?: unknown) => call<T>('POST', path, body),
     put: <T>(path: string, body: unknown) => call<T>('PUT', path, body),
     patch: <T>(path: string, body: unknown) => call<T>('PATCH', path, body),

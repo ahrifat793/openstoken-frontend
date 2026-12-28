@@ -13,8 +13,6 @@ import { PopularQuestions } from './PopularQuestions';
 
 /** The same limit as in FastAPI */
 const MAX_LENGTH = 2000;
-/** The same question would get the same problem: not allowed, not found, not valid, or the limit of today */
-const FINAL = [403, 404, 422, 429];
 
 export type ChatWindowProps = {
     user: Pick<Profile, 'id' | 'full_name' | 'photo_url'>;
@@ -73,7 +71,7 @@ export function ChatWindow({
         return !(sender === 'user' && next?.sender === 'user' && next.content === content);
     });
     const last = shown.at(-1);
-    const canAskAgain = !busy && last?.sender === 'user' && !(error && FINAL.includes(error.status));
+    const canAskAgain = !busy && last?.sender === 'user' && (error?.canRetry ?? true);
 
     return (
         <Card className="mx-auto flex min-h-[calc(100svh-7rem)] w-full max-w-4xl min-w-0 flex-col sm:min-h-[calc(100svh-7.5rem)]">

@@ -21,6 +21,8 @@ export function useLogout() {
                 return setBusy(false);
             }
         }
+        // An AI job of this user is not for the next one
+        sessionStorage.clear();
         // A full load, so that no page of this user stays in the browser's memory
         window.location.assign('/login');
     }

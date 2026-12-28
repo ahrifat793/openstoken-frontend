@@ -1,8 +1,11 @@
 import { api, ApiError } from '@/lib/api';
+import type { AiJob } from '@/lib/types';
 import type { Chat, ChatMessage } from './types';
 
 /** Gives the empty chat again when there already is one */
 export const createChat = () => api.post<Chat>('/api/mentor/chats');
+
+export const startStudyPlan = (goal: string, days: number) => api.post<AiJob>('/api/mentor/study-plans', { goal, days });
 
 type Listener = {
     /** The question is in the database */

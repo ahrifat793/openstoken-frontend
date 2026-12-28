@@ -1,6 +1,6 @@
 import { api } from '@/lib/api';
-import type { Profile } from '@/lib/types';
-import type { StudentProfile, StudentProfileInput } from './types';
+import type { Profile, StudentProfile } from '@/lib/types';
+import type { StudentProfileInput } from './types';
 
 export const updateProfile = (changes: { full_name: string; department_id: number | null; phone: string }) =>
     api.patch<Profile>('/api/settings/profile', changes);

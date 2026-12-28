@@ -1,11 +1,14 @@
 import 'server-only';
 import { cache } from 'react';
-import type { AcademicOverview, Department, Menu, Page, Profile, Resource, Skill, Task, User, UserFilter } from '@/lib/types';
+import type { AcademicOverview, Department, Menu, Page, Profile, Resource, Skill, StudentProfile, Task, User, UserFilter } from '@/lib/types';
 import { backendGet } from './backend';
 
 /** GETs that more than one feature needs. With cache() a page and its layout ask only once. */
 
 export const getProfile = cache(() => backendGet<Profile>('/me'));
+
+/** What the student studies, can do and wants to become */
+export const getStudentProfile = cache(() => backendGet<StudentProfile>('/me/student-profile'));
 
 /** The menus of this user, in the order of the sidebar. Closed ones are not in it. */
 export const getMenus = cache(() => backendGet<Menu[]>('/me/menus'));

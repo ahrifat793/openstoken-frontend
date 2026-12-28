@@ -1,5 +1,6 @@
 import 'server-only';
-import { backendGet } from '@/lib/server/backend';
+import { backendFind, backendGet } from '@/lib/server/backend';
+import type { Plan } from '@/lib/types';
 import type { Chat, ChatMessage, PopularQuestion } from './types';
 
 export const getPopularQuestions = () => backendGet<PopularQuestion[]>('/popular-questions');
@@ -8,4 +9,7 @@ export const getPopularQuestions = () => backendGet<PopularQuestion[]>('/popular
 export const getChats = () => backendGet<Chat[]>('/ai/chats');
 
 /** The oldest message first */
-export const getMessages = (chatId: number) => backendGet<ChatMessage[]>(`/ai/chats/${chatId}/messages`);
+export const getMessages = (chatId: number) => backendFind<ChatMessage[]>(`/ai/chats/${chatId}/messages`);
+
+/** The newest first */
+export const getStudyPlans = () => backendGet<Plan[]>('/ai/study-plans');
