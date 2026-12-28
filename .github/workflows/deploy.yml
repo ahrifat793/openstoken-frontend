@@ -1,0 +1,68 @@
+# Puts the main branch on the live server. Start it by hand: Actions > Deploy > Run workflow.
+# When both projects changed, deploy the backend first.
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy
+
+env:
+  SERVER: root@160.236.72.156
+  SERVER_KEY: 160.236.72.156 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINX4RFzcxqb2giR3/KEqHzCz+JAt+kw5magtIAcxtIKI
+  SITE: https://openstoken-seu.duckdns.org
+  # The name docker-compose.prod.yml gives to the image
+  IMAGE: openstoken-prod-web-web
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        # With pipefail, so a broken upload stops the deploy
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      # Also runs "npm run check"
+      - name: Build the image
+        run: docker build -t "$IMAGE" -f docker/Dockerfile .
+      - name: Prepare SSH
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519)
+          echo "$SERVER_KEY" > ~/.ssh/known_hosts
+
+      - name: Send the new version
+        run: |
+          ssh "$SERVER" 'docker tag openstoken-prod-web-web openstoken-prod-web-web:previous || echo "First deploy"'
+          docker save "$IMAGE" | gzip | ssh "$SERVER" docker load
+          scp docker/docker-compose.prod.yml "$SERVER:/opt/openstoken/frontend/docker/"
+
+      - name: Start it, or go back to the last version
+        run: |
+          ssh "$SERVER" bash -s <<'SCRIPT'
+          set -euo pipefail
+          cd /opt/openstoken/frontend
+          dc="docker compose -f docker/docker-compose.prod.yml"
+          if $dc up -d --no-build --wait --wait-timeout 150 </dev/null; then
+            docker image prune -f
+            exit 0
+          fi
+          $dc logs --tail 50 web </dev/null
+          if docker image inspect openstoken-prod-web-web:previous >/dev/null 2>&1; then
+            echo "The new version did not start, going back to the last one"
+            docker tag openstoken-prod-web-web:previous openstoken-prod-web-web
+            $dc up -d --no-build --wait --wait-timeout 150 </dev/null
+          fi
+          exit 1
+          SCRIPT
+
+      - name: Open the live site
+        run: curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "$SITE/api/health"
