@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { ChangeEvent } from 'react';
 import { toast } from 'sonner';
 import { AppPage } from '@/components/layout/AppShell';
-import { Alert, Card, CardHeader, inlineLinkClass, Pill, ProgressBar, TextareaField, TextField } from '@/components/ui';
+import { Alert, buttonClass, Card, CardHeader, inlineLinkClass, Pill, ProgressBar, TextareaField, TextField } from '@/components/ui';
 import { useServerText, useText } from '@/i18n/LanguageProvider';
 import type { Resume, ResumeContent } from '../types';
 import { useResumeDraft } from '../useResumeDraft';
@@ -23,7 +23,7 @@ const SECTIONS = [
 ] as const;
 
 export function ResumeBuilder({ resume }: { resume: Resume }) {
-    const text = useText().jobs.builder;
+    const { builder: text, score: scoreText } = useText().jobs;
     const serverText = useServerText();
     const { fields, change, status, problem, flush } = useResumeDraft(resume, { onCompleted: () => toast.success(text.completed) });
     const { title, ...content } = fields;
@@ -40,7 +40,14 @@ export function ResumeBuilder({ resume }: { resume: Resume }) {
         <AppPage
             title={text.title}
             subtitle={title.trim() || resume.title}
-            actions={<DownloadButton id={resume.id} title={title.trim() || resume.title} before={flush} />}
+            actions={
+                <>
+                    <Link href={`/app/jobs/resumes/${resume.id}/score`} className={buttonClass('primary', 'sm')}>
+                        {scoreText.title}
+                    </Link>
+                    <DownloadButton id={resume.id} title={title.trim() || resume.title} before={flush} />
+                </>
+            }
         >
             <Link href="/app/jobs?tab=resumes" className={inlineLinkClass}>
                 ← {text.back}

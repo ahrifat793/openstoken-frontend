@@ -19,14 +19,13 @@ export function JobOverview({
     onOpen: (tab: string) => void;
 }) {
     const text = useText().jobs.overview;
-    const isResumeDone = progress.resume_percent === 100;
     const isReady = progress.percent === 100;
     const steps = [
-        { title: text.resumeStep, isDone: isResumeDone, note: `${progress.resume_percent}%`, tab: 'resumes' },
-        // Their pages come in sprint 11
-        { title: text.scoreStep, isDone: progress.has_job_score, note: text.soon },
-        { title: text.interviewStep, isDone: progress.has_mock_interview, note: text.soon },
+        { title: text.resumeStep, isDone: progress.resume_percent === 100, note: `${progress.resume_percent}%`, tab: 'resumes' },
+        { title: text.scoreStep, isDone: progress.has_job_score, note: text.toDo, tab: 'resumes' },
+        { title: text.interviewStep, isDone: progress.has_mock_interview, note: text.toDo, tab: 'interviews' },
     ];
+    const next = steps.find((step) => !step.isDone);
 
     return (
         <div className="grid gap-4 sm:gap-6">
@@ -38,14 +37,14 @@ export function JobOverview({
                             {text.preparation} <span className="text-os-text tabular-nums">{progress.percent}%</span>
                         </p>
                         <ProgressBar value={progress.percent} label={text.preparation} />
-                        <Button className="mt-6 max-sm:w-full" onClick={() => onOpen(isResumeDone ? 'jobs' : 'resumes')}>
-                            {isResumeDone ? text.seeJobs : progress.percent ? text.continue : text.begin}
+                        <Button className="mt-6 max-sm:w-full" onClick={() => onOpen(next?.tab ?? 'jobs')}>
+                            {!next ? text.seeJobs : progress.percent ? text.continue : text.begin}
                         </Button>
                     </div>
                     <ol className="m-0 list-none divide-y divide-os-border-soft border-y border-os-border-soft p-0">
-                        {steps.map((step) => {
-                            const row = (
-                                <>
+                        {steps.map((step) => (
+                            <li key={step.title}>
+                                <button type="button" onClick={() => onOpen(step.tab)} className="group flex w-full items-center gap-4 py-3 text-left">
                                     <span
                                         className={cn(
                                             'flex size-6 shrink-0 items-center justify-center border',
@@ -60,21 +59,9 @@ export function JobOverview({
                                     <span className="shrink-0 font-sans text-[13px] tracking-normal text-os-muted normal-case">
                                         {step.isDone ? text.done : step.note}
                                     </span>
-                                </>
-                            );
-                            const rowClass = 'flex w-full items-center gap-4 py-3 text-left';
-                            return (
-                                <li key={step.title}>
-                                    {step.tab ? (
-                                        <button type="button" onClick={() => onOpen(step.tab)} className={cn(rowClass, 'group')}>
-                                            {row}
-                                        </button>
-                                    ) : (
-                                        <div className={rowClass}>{row}</div>
-                                    )}
-                                </li>
-                            );
-                        })}
+                                </button>
+                            </li>
+                        ))}
                     </ol>
                 </div>
             </Card>
@@ -87,7 +74,10 @@ export function JobOverview({
                             {score === null ? '–' : Math.round(score)}
                             <span className="text-[18px] text-os-muted"> / 100</span>
                         </p>
-                        {score === null ? <p className="m-0 mt-3 text-[13px] text-os-muted">{text.scoreHint}</p> : null}
+                        <p className="m-0 mt-3 mb-2 text-[13px] text-os-muted">{score === null ? text.scoreHint : text.scoreFrom}</p>
+                        <button type="button" onClick={() => onOpen('resumes')} className={inlineLinkClass}>
+                            {score === null ? text.getScore : text.improveScore}
+                        </button>
                     </Card>
                     <Card>
                         <CardHeader title={text.suggested} sub={text.suggestedHint}>

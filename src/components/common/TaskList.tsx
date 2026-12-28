@@ -131,9 +131,9 @@ export function TaskRow({ task, canOpenJobs = false, onFinish }: { task: Task; c
                         {expanded ? ui.hide : text.details}
                     </button>
                 ) : null}
-                {!isDone && finishesItself && task.title === RESUME_TASK && canOpenJobs ? (
-                    <Link href="/app/jobs?tab=resumes" className={inlineLinkClass}>
-                        {text.openResumes}
+                {!isDone && finishesItself && canOpenJobs ? (
+                    <Link href={`/app/jobs?tab=${task.title === RESUME_TASK ? 'resumes' : 'interviews'}`} className={inlineLinkClass}>
+                        {task.title === RESUME_TASK ? text.openResumes : text.openInterviews}
                     </Link>
                 ) : null}
             </div>

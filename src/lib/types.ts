@@ -105,7 +105,7 @@ export type Plan = {
 export type AiJob = {
     id: string;
     status: 'running' | 'completed' | 'failed';
-    /** When it is completed: the id of the new plan or analysis */
+    /** When it is completed: the id of the new plan, analysis or interview, or of the scored resume */
     result_id: number | null;
     error: string | null;
 };

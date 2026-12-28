@@ -8,6 +8,7 @@ import { useText } from '@/i18n/LanguageProvider';
 import type { Resource, Task } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import type { Job, JobPreparation, ResumeSummary } from '../types';
+import { InterviewList, type InterviewListProps } from './InterviewList';
 import { JobOverview } from './JobOverview';
 import { JobSearch } from './JobSearch';
 import { ResumeList } from './ResumeList';
@@ -19,7 +20,8 @@ export function JobsTabs({
     jobs,
     resources,
     canSeeAll,
-}: {
+    ...interviewProps
+}: InterviewListProps & {
     preparation: JobPreparation;
     tasks: Task[];
     resumes: ResumeSummary[];
@@ -39,6 +41,7 @@ export function JobsTabs({
             tabs={[
                 { id: 'overview', label: text.overview.tab, content: <JobOverview preparation={preparation} tasks={tasks} onOpen={setTab} /> },
                 { id: 'resumes', label: text.resumes.tab, content: <ResumeList resumes={resumes} /> },
+                { id: 'interviews', label: text.interview.tab, content: <InterviewList {...interviewProps} /> },
                 { id: 'jobs', label: text.findTab, content: <JobSearch jobs={jobs} /> },
                 {
                     id: 'resources',

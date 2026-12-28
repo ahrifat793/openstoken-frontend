@@ -1,4 +1,5 @@
 import { api } from '@/lib/api';
+import type { AiJob } from '@/lib/types';
 import type { Job, JobInput, Resume, ResumeChanges } from './types';
 
 export const createJob = (job: JobInput) => api.post<Job>('/api/jobs', job);
@@ -19,3 +20,12 @@ export function uploadResume(file: File) {
 }
 
 export const downloadResume = (id: number, title: string) => api.download(`/api/jobs/resumes/${id}/download`, `${title}.pdf`);
+
+/** Without a change since the last score it is finished at once, with the same score */
+export const startScore = (resumeId: number) => api.post<AiJob>(`/api/jobs/resumes/${resumeId}/score`);
+
+export const startInterview = (role: string) => api.post<AiJob>('/api/jobs/interviews', { target_role: role });
+
+/** With the number of the question, so an answer never lands on another one */
+export const sendAnswer = (interviewId: number, questionNo: number, answer: string) =>
+    api.post<AiJob>(`/api/jobs/interviews/${interviewId}/answers`, { question_no: questionNo, answer });

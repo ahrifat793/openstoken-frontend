@@ -35,7 +35,10 @@ export function ResumeList({ resumes }: { resumes: ResumeSummary[] }) {
                                 {resume.source === 'built' ? text.built : text.pdf} · {text.changed(formatDate(lang, resume.updated_at))}
                             </p>
                         </div>
-                        <div className="flex items-center gap-4">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            <Link href={`/app/jobs/resumes/${resume.id}/score`} aria-label={text.scoreOf(resume.title)} className={inlineLinkClass}>
+                                {resume.job_score === null ? text.getScore : text.score(Math.round(resume.job_score))}
+                            </Link>
                             {resume.source === 'built' ? (
                                 <Link href={`/app/jobs/resumes/${resume.id}`} aria-label={text.editOf(resume.title)} className={inlineLinkClass}>
                                     {text.edit}

@@ -10,10 +10,11 @@ const EVERY_MS = 2000;
 /**
  * Work of the AI that takes longer than a request: start it, look until it is finished, then load the new result.
  * The id is kept in this tab, so after a reload or another page it goes on from there.
+ * The name says which work it is, for example 'study_plan'.
  */
-export function useAiJob(service: 'study_plan' | 'improvement_plan' | 'career', onDone: (resultId: number) => void) {
+export function useAiJob(name: string, onDone: (resultId: number) => void) {
     const router = useRouter();
-    const key = `ai-job-${service}`;
+    const key = `ai-job-${name}`;
     const [starting, setStarting] = useState(false);
     const [jobId, setJobId] = useState<string | null>(null);
     const [error, setError] = useState<ApiError>();

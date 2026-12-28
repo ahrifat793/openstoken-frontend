@@ -1,6 +1,6 @@
 import 'server-only';
 import { backendFind, backendGet } from '@/lib/server/backend';
-import type { Job, JobPreparation, Resume, ResumeSummary } from './types';
+import type { Interview, InterviewSummary, Job, JobPreparation, Resume, ResumeSummary } from './types';
 
 /** What can still be applied for, the best matches for this user first */
 export const getOpenJobs = () => backendGet<Job[]>('/jobs?is_open=true');
@@ -14,3 +14,8 @@ export const getJobPreparation = () => backendGet<JobPreparation>('/job-preparat
 export const getResumes = () => backendGet<ResumeSummary[]>('/resumes');
 
 export const getResume = (id: number) => backendFind<Resume>(`/resumes/${id}`);
+
+/** The newest first */
+export const getInterviews = () => backendGet<InterviewSummary[]>('/ai/interviews');
+
+export const getInterview = (id: number) => backendFind<Interview>(`/ai/interviews/${id}`);
