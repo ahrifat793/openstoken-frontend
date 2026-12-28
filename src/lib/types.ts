@@ -40,6 +40,55 @@ export type Resource = {
     is_free: boolean;
 };
 
+export type SkillLevel = 'beginner' | 'intermediate' | 'advanced';
+
+/** One bar of the graph. The CGPA is up to and including this semester. */
+export type SemesterResult = { semester_no: number; name: string; gpa: number; cgpa: number };
+
+type OverviewCourse = {
+    id: number;
+    semester_no: number;
+    course_code: string;
+    course_name: string;
+    marks: number | null;
+    attendance: number | null;
+};
+export type RiskCourse = OverviewCourse & { reasons: string[] };
+
+/** The results of a student. FastAPI works out all of these numbers. */
+export type AcademicOverview = {
+    /** Null until there is a first result */
+    cgpa: number | null;
+    attendance: number | null;
+    total_courses: number;
+    completed_courses: number;
+    /** Only semesters with a result */
+    semesters: SemesterResult[];
+    at_risk: RiskCourse[];
+    best_semester: SemesterResult | null;
+    perfect_attendance: OverviewCourse[];
+};
+
+export type Task = {
+    id: number;
+    title: string;
+    description: string | null;
+    category: 'study' | 'job';
+    /** 2026-12-31 */
+    due_date: string | null;
+    /** Null while the task is not done */
+    completed_at: string | null;
+};
+
+/** The three steps to a first job: a resume, its score and a mock interview */
+export type JobProgress = {
+    percent: number;
+    /** The most complete resume */
+    resume_percent: number;
+    has_job_score: boolean;
+    has_mock_interview: boolean;
+};
+
 /** One page of a longer list */
 export type Page<T> = { items: T[]; total: number; page: number; size: number };
 

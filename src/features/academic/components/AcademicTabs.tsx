@@ -7,14 +7,15 @@ import { AppPage } from '@/components/layout/AppShell';
 import { Button, EmptyState, StatCard, Tabs } from '@/components/ui';
 import { useTabParam } from '@/hooks/useTabParam';
 import { useServerText, useText } from '@/i18n/LanguageProvider';
-import type { Activity, Course, Overview as OverviewData, Semester } from '../types';
+import type { AcademicOverview } from '@/lib/types';
+import type { Activity, Course, Semester } from '../types';
 import { Achievements } from './Achievements';
 import { CourseDialog } from './CourseDialog';
 import { Overview } from './Overview';
 import { Results } from './Results';
 import { SemesterDialog } from './SemesterDialog';
 
-export function AcademicTabs({ overview, semesters, activities }: { overview: OverviewData; semesters: Semester[]; activities: Activity[] }) {
+export function AcademicTabs({ overview, semesters, activities }: { overview: AcademicOverview; semesters: Semester[]; activities: Activity[] }) {
     const router = useRouter();
     const { academic: text, table } = useText();
     const serverText = useServerText();

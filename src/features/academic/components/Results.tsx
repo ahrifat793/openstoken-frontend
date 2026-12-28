@@ -7,7 +7,8 @@ import { useDeleteRow } from '@/hooks/useDeleteRow';
 import { useServerText, useText } from '@/i18n/LanguageProvider';
 import { cn } from '@/lib/utils';
 import { deleteCourse, deleteSemester } from '../mutations';
-import type { Course, Overview, Semester } from '../types';
+import type { AcademicOverview } from '@/lib/types';
+import type { Course, Semester } from '../types';
 
 /** Every semester with its courses, the newest first */
 export function Results({
@@ -16,7 +17,7 @@ export function Results({
     onSemester,
     onCourse,
 }: {
-    overview: Overview;
+    overview: AcademicOverview;
     semesters: Semester[];
     /** Opens the form. Without a semester it adds one. */
     onSemester: (semester: Semester | null) => void;

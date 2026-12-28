@@ -23,7 +23,7 @@ export function toApiError(failure: unknown) {
     return failure instanceof ApiError ? failure : new ApiError(500, 'Something went wrong. Please try again.');
 }
 
-async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+async function request(method: string, path: string, body?: unknown): Promise<Response> {
     const isForm = body instanceof FormData;
     let response: Response;
     try {
@@ -36,11 +36,16 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
     } catch {
         throw new ApiError(0, 'Could not connect. Check your internet and try again.');
     }
+    if (response.ok) return response;
     const data = await response.json().catch(() => null);
-    if (response.ok) return data as T;
     // The session has ended. On the sign in pages a 401 means a wrong password.
     if (response.status === 401 && !path.startsWith('/api/auth/')) window.location.assign('/login');
     throw new ApiError(response.status, data?.message ?? 'Something went wrong. Please try again.', data?.errors);
+}
+
+async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+    const response = await request(method, path, body);
+    return (await response.json().catch(() => null)) as T;
 }
 
 export const api = {
@@ -48,4 +53,13 @@ export const api = {
     put: <T>(path: string, body: unknown) => call<T>('PUT', path, body),
     patch: <T>(path: string, body: unknown) => call<T>('PATCH', path, body),
     delete: <T>(path: string) => call<T>('DELETE', path),
+    /** Get a file and save it on the device of the user */
+    download: async (path: string, fileName: string) => {
+        const response = await request('GET', path);
+        const address = URL.createObjectURL(await response.blob());
+        const link = Object.assign(document.createElement('a'), { href: address, download: fileName });
+        link.click();
+        // Some browsers start to read it a moment later
+        setTimeout(() => URL.revokeObjectURL(address), 60_000);
+    },
 };

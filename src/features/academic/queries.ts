@@ -1,8 +1,6 @@
 import 'server-only';
 import { backendGet } from '@/lib/server/backend';
-import type { Activity, Overview, Semester } from './types';
-
-export const getOverview = () => backendGet<Overview>('/academic/overview');
+import type { Activity, Semester } from './types';
 
 /** With their courses, the first semester first */
 export const getSemesters = () => backendGet<Semester[]>('/academic/semesters');

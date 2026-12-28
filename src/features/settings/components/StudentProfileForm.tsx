@@ -9,7 +9,8 @@ import { toApiError } from '@/lib/api';
 import { INTERESTS } from '@/lib/options';
 import type { Skill } from '@/lib/types';
 import { saveStudentProfile } from '../mutations';
-import type { SkillLevel, StudentProfile } from '../types';
+import type { SkillLevel } from '@/lib/types';
+import type { StudentProfile } from '../types';
 
 // The same limits as in FastAPI
 const YEARS = [1, 2, 3, 4, 5, 6];

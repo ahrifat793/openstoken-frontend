@@ -3,9 +3,10 @@
 import { Card, CardHeader, eyebrowClass, Pill } from '@/components/ui';
 import { useLang, useServerText, useText } from '@/i18n/LanguageProvider';
 import { formatDate } from '@/lib/format';
-import type { Activity, Overview } from '../types';
+import type { AcademicOverview } from '@/lib/types';
+import type { Activity } from '../types';
 
-export function Achievements({ overview, activities }: { overview: Overview; activities: Activity[] }) {
+export function Achievements({ overview, activities }: { overview: AcademicOverview; activities: Activity[] }) {
     const text = useText().academic.achievements;
     const serverText = useServerText();
     const lang = useLang();

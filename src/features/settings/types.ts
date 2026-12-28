@@ -1,4 +1,4 @@
-export type SkillLevel = 'beginner' | 'intermediate' | 'advanced';
+import type { SkillLevel } from '@/lib/types';
 
 /** What the form sends */
 export type StudentProfileInput = {

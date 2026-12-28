@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { NoAccess } from '@/components/layout/NoAccess';
 import { AcademicTabs } from '@/features/academic/components/AcademicTabs';
-import { getActivities, getOverview, getSemesters } from '@/features/academic/queries';
+import { getActivities, getSemesters } from '@/features/academic/queries';
 import { readText } from '@/lib/server/preferences';
-import { canOpen } from '@/lib/server/queries';
+import { canOpen, getOverview } from '@/lib/server/queries';
 
 export async function generateMetadata(): Promise<Metadata> {
     return { title: (await readText()).academic.title };
