@@ -12,17 +12,36 @@ export function forward(request: Request, path: string) {
     });
 }
 
+// The longest a whole answer of the AI may take
+const STREAM_TIMEOUT_MS = 180_000;
+
+/** Give the answer on piece by piece, as FastAPI writes it. When the user leaves, FastAPI stops too. */
+export function forwardStream(request: Request, path: string) {
+    return answer(async () => {
+        const response = await send(request, path, AbortSignal.any([request.signal, AbortSignal.timeout(STREAM_TIMEOUT_MS)]));
+        if (!response.ok) throw await toBackendError(response);
+        return new Response(response.body, {
+            headers: {
+                'Content-Type': 'text/event-stream; charset=utf-8',
+                // Without no-transform Next.js packs the answer and holds the pieces back, and nginx without the other one
+                'Cache-Control': 'no-store, no-transform',
+                'X-Accel-Buffering': 'no',
+            },
+        });
+    });
+}
+
 export type WithId = { params: Promise<{ id: string }> };
 
 /** For an address with an id. Only a number goes on, so no other address of FastAPI can be opened with it. */
-export async function forwardWithId(request: Request, params: WithId['params'], path: (id: string) => string) {
+export async function forwardWithId(request: Request, params: WithId['params'], path: (id: string) => string, send = forward) {
     const { id } = await params;
     if (!/^\d+$/.test(id)) return Response.json({ message: 'Not found.', errors: [] }, { status: 404 });
-    return forward(request, path(id));
+    return send(request, path(id));
 }
 
 /** Only the body, its type and the token go to FastAPI, no other header of the browser */
-export async function send(request: Request, path: string) {
+export async function send(request: Request, path: string, signal?: AbortSignal) {
     checkOrigin(request);
     const type = request.headers.get('content-type');
     return callBackend(`/api/v1${path}`, {
@@ -31,6 +50,7 @@ export async function send(request: Request, path: string) {
         body: request.body,
         // Needed by fetch to send a body on while it is still coming in
         duplex: 'half',
+        ...(signal ? { signal } : {}),
     } as RequestInit);
 }
 

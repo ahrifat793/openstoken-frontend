@@ -23,12 +23,13 @@ export function toApiError(failure: unknown) {
     return failure instanceof ApiError ? failure : new ApiError(500, 'Something went wrong. Please try again.');
 }
 
-async function request(method: string, path: string, body?: unknown): Promise<Response> {
+async function request(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
     const isForm = body instanceof FormData;
     let response: Response;
     try {
         response = await fetch(path, {
             method,
+            signal,
             // For a file the browser sets the type itself
             headers: body === undefined || isForm ? undefined : { 'Content-Type': 'application/json' },
             body: body === undefined || isForm ? body : JSON.stringify(body),
@@ -53,6 +54,25 @@ export const api = {
     put: <T>(path: string, body: unknown) => call<T>('PUT', path, body),
     patch: <T>(path: string, body: unknown) => call<T>('PATCH', path, body),
     delete: <T>(path: string) => call<T>('DELETE', path),
+    /** Send something and get the answer as server-sent events, while it is still being written */
+    stream: async (path: string, body: unknown, onEvent: (name: string, data: unknown) => void, signal?: AbortSignal) => {
+        const response = await request('POST', path, body, signal);
+        const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
+        let rest = '';
+        for (;;) {
+            const { done, value } = await reader.read().catch(() => {
+                throw new ApiError(0, 'The connection was lost before the answer was finished.');
+            });
+            if (done) return;
+            const events = (rest + value).split('\n\n');
+            // The last one is not complete yet
+            rest = events.pop()!;
+            for (const event of events) {
+                const [, name, data] = /^event: (.*)\ndata: (.*)$/.exec(event) ?? [];
+                if (name && data) onEvent(name, JSON.parse(data));
+            }
+        }
+    },
     /** Get a file and save it on the device of the user */
     download: async (path: string, fileName: string) => {
         const response = await request('GET', path);
