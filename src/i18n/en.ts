@@ -556,6 +556,7 @@ export const en = {
         wait: 'Wait',
         you: 'You',
         ai: 'AI mentor',
+        encourage: 'Ask anything. Every question takes you one step closer to your goal.',
         noAnswer: 'This question has no answer yet.',
         askAgain: 'Ask again',
         chats: 'Your chats',

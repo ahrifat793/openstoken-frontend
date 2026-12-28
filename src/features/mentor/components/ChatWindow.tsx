@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { BrandMark } from '@/components/layout/Brand';
-import { AiNotice, AiWarning } from '@/components/common/AiNotice';
+import { AiNotice } from '@/components/common/AiNotice';
 import { Alert, Avatar, Button, Card, inlineLinkClass, textareaClass, Thinking } from '@/components/ui';
 import { useServerText, useText } from '@/i18n/LanguageProvider';
 import type { Profile } from '@/lib/types';
@@ -122,7 +122,7 @@ export function ChatWindow({
                         {text.send}
                     </Button>
                 </div>
-                <AiWarning className="mt-2" />
+                <p className="m-0 mt-2 text-[13px] text-os-muted">{text.encourage}</p>
             </form>
         </Card>
     );
